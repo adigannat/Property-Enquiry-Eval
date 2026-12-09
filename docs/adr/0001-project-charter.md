@@ -33,7 +33,7 @@ Build a property-enquiry assistant over invented UAE listings, in two phases.
 - Latency at the median and 95th percentile, cost per question, and the evaluation run as a
   GitHub Actions regression gate.
 - A written case study with a 60-second demo.
-- The full version is decided at the 21 December 2026 checkpoint, not now.
+- The full version is decided at the 22 December 2026 checkpoint, not now.
 
 **Owner-written parts.** The owner writes or checks every test question. The owner also writes,
 by hand and without AI help, the recall@k scorer or the no-match decision, so the owner can

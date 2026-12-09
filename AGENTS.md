@@ -56,6 +56,8 @@ review or audit, and they inherit no authorisation.
 - The owner writes or checks every test question. The owner also writes the recall@k scorer or
   the no-match decision (at least one; the owner chooses) by hand, without AI help, and the
   README says which parts were hand-written.
+- No agent writes or edits the owner's hand-written part. Once the owner names the file and
+  function, agents may only review it when asked.
 
 ## Verification
 
@@ -88,4 +90,4 @@ each heavy launch, and run one heavy job at a time.
   on 60-80 questions, with recall@k, supported answers and correct no-match answers.
 - Full version (+4-5 days, not committed): hybrid search with a reranker, agent tools over MCP
   with human approval on every write, latency and cost, and the evaluation as a regression gate.
-  It is decided at the checkpoint on 21 December 2026.
+  It is decided at the checkpoint on 22 December 2026.
