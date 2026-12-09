@@ -56,6 +56,9 @@ review or audit, and they inherit no authorisation.
 - The owner writes or checks every test question. The owner also writes the recall@k scorer or
   the no-match decision (at least one; the owner chooses) by hand, without AI help, and the
   README says which parts were hand-written.
+- The one exception is the generated stress slice in `data/stress/`, kept separate from the
+  owner's questions and labelled "generated from templates": the owner checks its templates and
+  query alias list, not each row.
 - No agent writes or edits the owner's hand-written part. Once the owner names the file and
   function, agents may only review it when asked.
 
