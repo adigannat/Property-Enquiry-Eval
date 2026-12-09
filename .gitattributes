@@ -1,0 +1,3 @@
+data/listings/*.jsonl text eol=lf
+data/listings/*.json text eol=lf
+*.py text eol=lf

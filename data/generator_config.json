@@ -1,0 +1,110 @@
+{
+  "_label": "Ranges I set, not market data. Every listing generated from this file is invented.",
+  "seed": 20261209,
+  "row_count": 320,
+  "stale_share": 0.2,
+  "base_date": "2026-12-15",
+  "available_from_max_days": 180,
+  "buildings_per_community": [2, 4],
+  "listing_types": ["sale", "rent"],
+  "furnishing": ["furnished", "part-furnished", "unfurnished"],
+  "property_types": {
+    "studio": {"bedrooms": [0, 0]},
+    "apartment": {"bedrooms": [1, 4]},
+    "townhouse": {"bedrooms": [2, 4]},
+    "villa": {"bedrooms": [3, 6]}
+  },
+  "ranges": {
+    "studio": {
+      "0": {"price_aed": [500000, 1000000], "annual_rent_aed": [40000, 80000], "size_sqft": [350, 600]}
+    },
+    "apartment": {
+      "1": {"price_aed": [900000, 2000000], "annual_rent_aed": [70000, 130000], "size_sqft": [650, 1000]},
+      "2": {"price_aed": [1500000, 3200000], "annual_rent_aed": [100000, 210000], "size_sqft": [1000, 1600]},
+      "3": {"price_aed": [2400000, 4800000], "annual_rent_aed": [150000, 300000], "size_sqft": [1500, 2300]},
+      "4": {"price_aed": [3800000, 7500000], "annual_rent_aed": [220000, 420000], "size_sqft": [2200, 3400]}
+    },
+    "townhouse": {
+      "2": {"price_aed": [2200000, 3600000], "annual_rent_aed": [120000, 200000], "size_sqft": [1500, 2100]},
+      "3": {"price_aed": [2800000, 4800000], "annual_rent_aed": [160000, 260000], "size_sqft": [1900, 2800]},
+      "4": {"price_aed": [3800000, 6200000], "annual_rent_aed": [200000, 340000], "size_sqft": [2400, 3400]}
+    },
+    "villa": {
+      "3": {"price_aed": [4200000, 7000000], "annual_rent_aed": [230000, 380000], "size_sqft": [2800, 4000]},
+      "4": {"price_aed": [5500000, 9500000], "annual_rent_aed": [300000, 500000], "size_sqft": [3500, 5000]},
+      "5": {"price_aed": [7500000, 14000000], "annual_rent_aed": [400000, 700000], "size_sqft": [4500, 6500]},
+      "6": {"price_aed": [9500000, 20000000], "annual_rent_aed": [500000, 900000], "size_sqft": [5500, 8500]}
+    }
+  },
+  "amenities_per_listing": {"min": 3, "max": 12},
+  "amenities": [
+    {"name": "balcony", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["balcony", "private balcony"]},
+    {"name": "pets allowed", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["pet-friendly", "pets welcome"]},
+    {"name": "maid's room", "types": ["apartment", "townhouse", "villa"], "min_bedrooms": 2, "description_aliases": ["maid's room", "helper's room"]},
+    {"name": "study", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["study", "home office"]},
+    {"name": "private pool", "types": ["townhouse", "villa"], "description_aliases": ["private pool", "plunge pool"]},
+    {"name": "shared pool", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["shared pool", "communal swimming pool"]},
+    {"name": "gym", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["gym", "fitness centre"]},
+    {"name": "sea view", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["sea view", "views of the sea"]},
+    {"name": "near metro", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["near metro", "a short walk to the metro", "close to the metro station"]},
+    {"name": "covered parking", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["covered parking", "sheltered parking"]},
+    {"name": "built-in wardrobes", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["built-in wardrobes", "fitted wardrobes"]},
+    {"name": "private garden", "types": ["townhouse", "villa"], "description_aliases": ["private garden", "landscaped garden"]},
+    {"name": "concierge", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["concierge", "concierge desk"]},
+    {"name": "children's play area", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["children's play area", "kids' play area"]},
+    {"name": "central air conditioning", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["central air conditioning", "central cooling"]},
+    {"name": "storage room", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["storage room", "private storage"]},
+    {"name": "kitchen appliances", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["kitchen appliances", "fitted kitchen appliances"]},
+    {"name": "walk-in closet", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["walk-in closet", "walk-in wardrobe"]},
+    {"name": "security", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["security", "24-hour security"]},
+    {"name": "tennis court", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["tennis court", "lit tennis courts"]},
+    {"name": "jogging track", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["jogging track", "running track"]},
+    {"name": "day spa", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["day spa", "wellness spa"]},
+    {"name": "shared BBQ area", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["shared BBQ area", "barbecue area"]},
+    {"name": "library", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["library", "reading room"]},
+    {"name": "cinema room", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["cinema room", "home cinema"]},
+    {"name": "games room", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["games room", "games lounge"]},
+    {"name": "smart home system", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["smart home system", "smart home controls"]},
+    {"name": "solar panels", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["solar panels", "solar water heating"]},
+    {"name": "gated community", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["gated community", "gated entrance"]},
+    {"name": "rooftop terrace", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["rooftop terrace", "roof terrace"]},
+    {"name": "private courtyard", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["private courtyard", "walled courtyard"]},
+    {"name": "laundry room", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["laundry room", "utility room"]},
+    {"name": "double glazing", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["double glazing", "double-glazed windows"]},
+    {"name": "underfloor heating", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["underfloor heating", "warm floors"]},
+    {"name": "high ceilings", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["high ceilings", "tall ceilings"]},
+    {"name": "marble floors", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["marble floors", "marble flooring"]},
+    {"name": "visitor parking", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["visitor parking", "guest parking"]},
+    {"name": "city view", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["city view", "skyline views"]},
+    {"name": "yoga deck", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["yoga deck", "outdoor yoga area"]},
+    {"name": "lift access", "types": ["studio", "apartment", "townhouse", "villa"], "description_aliases": ["lift access", "elevator access"]}
+  ],
+  "building_first_words": [
+    "Ardenvale", "Brixholm", "Caldora", "Dravenna", "Eskerlune", "Fennwick",
+    "Garroway", "Harlowen", "Istrell", "Jorvane", "Kelmora", "Maelford",
+    "Norvance", "Ostrand", "Pellmora", "Quillan", "Rhodane", "Saxmere",
+    "Tirnova", "Ulvane", "Vexley", "Wendrow", "Yarrowdale", "Zephrine"
+  ],
+  "building_types": {
+    "apartment": ["Court", "Residences", "Lofts", "Terraces", "Quarter", "Mews"],
+    "cluster": ["Grove Cluster", "Enclave Cluster", "Fields Cluster"]
+  },
+  "communities": [
+    {"name": "Dubai Marina", "emirate": "Dubai", "building_kind": "apartment", "property_types": ["studio", "apartment"]},
+    {"name": "Jumeirah Lake Towers", "emirate": "Dubai", "building_kind": "apartment", "property_types": ["studio", "apartment"]},
+    {"name": "Business Bay", "emirate": "Dubai", "building_kind": "apartment", "property_types": ["studio", "apartment"]},
+    {"name": "Downtown Dubai", "emirate": "Dubai", "building_kind": "apartment", "property_types": ["studio", "apartment"]},
+    {"name": "Jumeirah Village Circle", "emirate": "Dubai", "building_kind": "apartment", "property_types": ["studio", "apartment"]},
+    {"name": "Al Reem Island", "emirate": "Abu Dhabi", "building_kind": "apartment", "property_types": ["studio", "apartment"]},
+    {"name": "Yas Island", "emirate": "Abu Dhabi", "building_kind": "apartment", "property_types": ["studio", "apartment"]},
+    {"name": "Al Raha Beach", "emirate": "Abu Dhabi", "building_kind": "apartment", "property_types": ["studio", "apartment"]},
+    {"name": "Arabian Ranches", "emirate": "Dubai", "building_kind": "cluster", "property_types": ["townhouse", "villa"]},
+    {"name": "Dubai Hills Estate", "emirate": "Dubai", "building_kind": "cluster", "property_types": ["townhouse", "villa"]},
+    {"name": "Saadiyat Island", "emirate": "Abu Dhabi", "building_kind": "cluster", "property_types": ["townhouse", "villa"]},
+    {"name": "Khalifa City", "emirate": "Abu Dhabi", "building_kind": "cluster", "property_types": ["townhouse", "villa"]},
+    {"name": "Town Square", "emirate": "Dubai", "building_kind": "cluster", "property_types": ["townhouse", "villa"]},
+    {"name": "Mirdif", "emirate": "Dubai", "building_kind": "cluster", "property_types": ["townhouse", "villa"]},
+    {"name": "Al Furjan", "emirate": "Dubai", "building_kind": "cluster", "property_types": ["townhouse", "villa"]},
+    {"name": "Jumeirah Golf Estates", "emirate": "Dubai", "building_kind": "cluster", "property_types": ["townhouse", "villa"]}
+  ]
+}
