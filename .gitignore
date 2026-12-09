@@ -1,0 +1,15 @@
+.tmp/
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+.venv/
+*.pyc
+data/raw/
+data/private/
+*.sqlite
+.pytest_cache/
+dist/
+build/
+docs/private/
