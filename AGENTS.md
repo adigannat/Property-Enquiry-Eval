@@ -26,6 +26,8 @@ Precedence: the owner's current instruction, then this guide, then skills and ot
   delete the scratch files the task created and keep the deliverables.
 - State material assumptions. Take reversible defaults for routine choices. Ask one focused
   question before a step where a wrong assumption would be costly to undo.
+- Every approach decision cites docs/RESEARCH-2026-12.md, including the strongest contrary evidence.
+  Redo the research before any major design change.
 - Commit messages use `type(scope): imperative summary`, a blank line, then a body saying what
   was wrong, why the change is right, which checks ran and what they do not prove. Add no AI
   co-author or attribution trailer.
