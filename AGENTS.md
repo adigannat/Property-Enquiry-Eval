@@ -66,7 +66,7 @@ review or audit, and they inherit no authorisation.
 
 ## Verification
 
-Intended checks. None exists yet; each is to be created:
+`pytest` and `ruff` exist. The evaluation command and the API health check are to be created:
 
 - `pytest`: unit tests for the retrievers, the scorer and the no-match decision.
 - `ruff check` and `ruff format --check`: lint and format.
@@ -82,12 +82,12 @@ each heavy launch, and run one heavy job at a time.
 
 | Path | Holds | State |
 | --- | --- | --- |
-| `data/listings/` | Generated invented listings, with stale flags | planned |
+| `data/listings/` | Generated invented listings, with stale flags | in place |
 | `data/questions/` | Hand-written test questions and their expected listing IDs | planned |
-| `src/` | Keyword and vector retrievers, answer and no-match logic, FastAPI app | planned |
+| `src/` | Keyword and vector retrievers, answer and no-match logic, FastAPI app | in progress |
 | `eval/` | Scorer, evaluation runner and committed run outputs | planned |
 | `docs/adr/` | Decision records; `0001` is the charter | in place |
-| `docker-compose.yml` | One-command local stack | planned |
+| `docker-compose.yml` | One-command local stack | database service only |
 
 ## Phases
 

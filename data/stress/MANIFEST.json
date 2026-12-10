@@ -1,0 +1,43 @@
+{
+  "notice": "INVENTED. Generated from templates by data/stress/generate_stress.py. This is not the owner's question set, which lives in data/questions/.",
+  "label": "generated from templates; invented",
+  "invented": true,
+  "generator": "data/stress/generate_stress.py",
+  "seed": 20261211,
+  "rule": "Draw n distinct amenities from the sorted amenity vocabulary (n = 1, 2, then 3), sorted. With probability 0.5 also draw one community from the sorted distinct communities in the listings. The expected set is every listing, stale or not, whose amenities include all the drawn amenities and whose community matches when one is drawn, as sorted listing ids. A draw is kept only if its expected set has 1 to 10 listings and no kept query has the same amenities and community. Kept queries are 100 per n, and a run that does not reach 100 within 200,000 draws for one n stops with an error. Each kept query is then rendered in order: one frame is chosen at random, then one query alias is chosen for each amenity, and the amenity phrases are joined as a, a and b, or a, b and c. The community part is the community suffix with the community name, or empty. Expected sets are computed from the stored listings, so a stale listing counts as a match like any other. Because of the cap of 10, every single-amenity query carries a community, since each amenity alone matches 30 to 78 listings.",
+  "rows": 300,
+  "counts_per_n": {
+    "1": 100,
+    "2": 100,
+    "3": 100
+  },
+  "draws_per_n": {
+    "1": 207,
+    "2": 266,
+    "3": 199
+  },
+  "counts_with_and_without_community": {
+    "with_community": 172,
+    "without_community": 128,
+    "per_n": {
+      "1": {
+        "with_community": 100,
+        "without_community": 0
+      },
+      "2": {
+        "with_community": 53,
+        "without_community": 47
+      },
+      "3": {
+        "with_community": 19,
+        "without_community": 81
+      }
+    }
+  },
+  "sha256": {
+    "listings.jsonl": "a7b6767b07766399ba3adf6ad9224dbc6609264431fac3561088d5a652594085",
+    "templates.json": "277cf61829c6b85344b69d239f73c896d8d0ecd4d34049eddadbdb650b3583a9",
+    "query_aliases.json": "c611b26e8ad714342fda4800e0d3a3248f173b2b1c8a0f5426c16387eead0c28",
+    "stress_slice.csv": "6bc1571d96f852d89aae7fe75b129bb70c68d7838d553feea68ba21dc2bc946b"
+  }
+}

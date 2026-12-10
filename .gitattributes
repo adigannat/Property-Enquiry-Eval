@@ -1,3 +1,7 @@
 data/listings/*.jsonl text eol=lf
 data/listings/*.json text eol=lf
 *.py text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+data/stress/*.csv text eol=lf
+data/stress/*.json text eol=lf

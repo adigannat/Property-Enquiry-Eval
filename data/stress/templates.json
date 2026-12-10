@@ -1,0 +1,12 @@
+{
+  "_label": "Sentence frames for the stress slice (generated from templates). Each frame takes {amenities} and {community_part}. No frame contains an amenity name, description alias or query alias. Checked by the owner.",
+  "frames": [
+    "Looking for a home with {amenities}{community_part}.",
+    "Do you have a place with {amenities}{community_part}?",
+    "I need a property with {amenities}{community_part}.",
+    "Any listings with {amenities}{community_part}?",
+    "Show me homes that include {amenities}{community_part}.",
+    "We would like somewhere with {amenities}{community_part}."
+  ],
+  "community_suffix": " in {community}"
+}

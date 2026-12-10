@@ -1,0 +1,165 @@
+{
+  "_label": "Query phrasings for the stress slice (generated from templates). Written as a buyer or tenant would type them. Disjoint from the description aliases in data/listings/MANIFEST.json, and no phrasing contains a canonical amenity name. Checked by the owner; the rows are not checked one by one.",
+  "aliases": {
+    "balcony": [
+      "veranda",
+      "outdoor terrace"
+    ],
+    "pets allowed": [
+      "pet ownership",
+      "animal-friendly rules"
+    ],
+    "maid's room": [
+      "live-in maid room",
+      "domestic helper room"
+    ],
+    "study": [
+      "quiet work room",
+      "workspace room"
+    ],
+    "private pool": [
+      "own swimming pool",
+      "private swimming pool"
+    ],
+    "shared pool": [
+      "community pool",
+      "residents swimming pool"
+    ],
+    "gym": [
+      "workout room",
+      "exercise room"
+    ],
+    "sea view": [
+      "ocean view",
+      "seafront view"
+    ],
+    "near metro": [
+      "walking distance to the metro",
+      "metro access"
+    ],
+    "covered parking": [
+      "parking under cover",
+      "garage parking"
+    ],
+    "built-in wardrobes": [
+      "built-in cupboards",
+      "fitted cupboards"
+    ],
+    "private garden": [
+      "own garden",
+      "backyard"
+    ],
+    "concierge": [
+      "front desk service",
+      "building reception"
+    ],
+    "children's play area": [
+      "playground for children",
+      "kids playground"
+    ],
+    "central air conditioning": [
+      "central AC",
+      "ducted cooling"
+    ],
+    "storage room": [
+      "store room",
+      "extra storage space"
+    ],
+    "kitchen appliances": [
+      "cooking appliances",
+      "kitchen equipment"
+    ],
+    "walk-in closet": [
+      "walk-in dressing room",
+      "dressing room"
+    ],
+    "security": [
+      "guarded building",
+      "guards on site"
+    ],
+    "tennis court": [
+      "tennis facilities",
+      "tennis pitch"
+    ],
+    "jogging track": [
+      "jogging path",
+      "running path"
+    ],
+    "day spa": [
+      "spa on site",
+      "spa facilities"
+    ],
+    "shared BBQ area": [
+      "barbeque spot",
+      "outdoor grill area"
+    ],
+    "library": [
+      "book room",
+      "reading lounge"
+    ],
+    "cinema room": [
+      "movie room",
+      "screening room"
+    ],
+    "games room": [
+      "recreation room",
+      "game room"
+    ],
+    "smart home system": [
+      "home automation",
+      "app-controlled lighting"
+    ],
+    "solar panels": [
+      "solar power",
+      "solar energy system"
+    ],
+    "gated community": [
+      "guarded compound",
+      "secure complex"
+    ],
+    "rooftop terrace": [
+      "roof deck",
+      "sky deck"
+    ],
+    "private courtyard": [
+      "enclosed patio",
+      "own patio"
+    ],
+    "laundry room": [
+      "washing room",
+      "room for the washing machine"
+    ],
+    "double glazing": [
+      "double-pane windows",
+      "insulated windows"
+    ],
+    "underfloor heating": [
+      "floor heating",
+      "heated floors"
+    ],
+    "high ceilings": [
+      "lofty ceilings",
+      "generous ceiling height"
+    ],
+    "marble floors": [
+      "marble tiles",
+      "marble tiling"
+    ],
+    "visitor parking": [
+      "parking for visitors",
+      "visitor car spaces"
+    ],
+    "city view": [
+      "view of the city",
+      "skyline outlook"
+    ],
+    "yoga deck": [
+      "yoga space",
+      "yoga platform"
+    ],
+    "lift access": [
+      "passenger lift",
+      "elevator service"
+    ]
+  }
+}
