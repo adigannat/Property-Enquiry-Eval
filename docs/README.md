@@ -15,4 +15,4 @@ Index of the documents in this repository.
 ## Research
 
 - [Research for the minimum version (December 2026)](RESEARCH-2026-12.md): sources, contrarian views and the
-  decision log (D1 to D14) behind the plan's approach.
+  decision log (D1 to D27) behind the plan's approach.
