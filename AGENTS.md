@@ -5,29 +5,32 @@ buyer and tenant questions over 300+ invented UAE listings, cites the listings i
 so when nothing matches. Its purpose is to make retrieval and answer quality a number that a
 reviewer can re-run, not a claim.
 
-Status: **active, flagship, build first.** The plan is written. Docker is installed and approved
-for local prototypes (remove containers afterwards); downloading the embedding model still needs
-the owner's approval, with its name, source and size. "Active"
-means this is the project to build next. A "parked" repository is plan and research only, with
-no build until the owner says so.
+Status: **active, flagship, build first.** The plan is `docs/PLAN-2026-12.md`; the research and
+its decision log are `docs/RESEARCH-2026-12.md`. Docker is installed and approved for local
+prototypes (remove containers afterwards); downloading the embedding model still needs the
+owner's approval, with its name, source and size. "Active" means this is the project to build
+next. A "parked" repository is plan and research only, with no build until the owner says so.
 
 Precedence: the owner's current instruction, then this guide, then skills and other docs.
-`CLAUDE.md` points here.
+`CLAUDE.md` points here and imports the local rules in `.agents/LOCAL.md` when that file exists.
 
 ## Working agreement
 
 - Explanation, review and plan requests: inspect and report, with no changes.
 - Build and fix requests: implement and verify without asking first. Continue through the
-  requested outcome, fix failures the change caused and rerun the affected checks. Report
-  unrelated failures separately.
+  requested outcome, fix failures the change caused and rerun the affected checks. Stop for a
+  concrete blocker or an authorisation boundary. Report unrelated failures separately.
+- Before starting, run `git fetch` and compare `main` with `origin/main`. If the change already
+  exists remotely or would overlap remote edits, report that instead of repeating it.
 - Preserve dirty worktrees and unrelated edits. Never reset or broadly clean the tree.
 - Work on `main`, the only branch, unless the owner asks for another.
 - Scratch logs, outputs and one-off scripts go in the ignored `.tmp/` folder. Before handoff,
   delete the scratch files the task created and keep the deliverables.
 - State material assumptions. Take reversible defaults for routine choices. Ask one focused
-  question before a step where a wrong assumption would be costly to undo.
-- Every approach decision cites docs/RESEARCH-2026-12.md, including the strongest contrary evidence.
-  Redo the research before any major design change.
+  question before a step where a wrong assumption would be costly to undo, and continue
+  independent work while waiting.
+- Keep work lean: reuse existing tests and checks. Add a test, script or tool only for a named gap
+  that nothing existing can verify.
 - Commit messages use `type(scope): imperative summary`, a blank line, then a body saying what
   was wrong, why the change is right, which checks ran and what they do not prove. Add no AI
   co-author or attribution trailer.
@@ -37,12 +40,38 @@ Precedence: the owner's current instruction, then this guide, then skills and ot
   asking, name the item, its source and its size.
 - If a rule stops work, name the rule, quote it and explain how it applies.
 
-## Subagents
+## How to think
 
-Delegated work follows the owner's local subagent rules, which are kept out of this repository.
-Whatever the route, Claude plans, writes briefs, reviews every result and process itself, runs the
-verifying checks and keeps every action that needs the owner's authorisation. Subagents never
-review or audit, and they inherit no authorisation.
+Start from the owner's intended outcome, not the first plausible answer, and look for a better
+path to it inside the current scope. On nontrivial work, use four lenses:
+
+- **Speed:** reach the same verified outcome with fewer steps.
+- **Altitude:** say what the work is really for, beyond the requested artefact.
+- **Depth:** read primary evidence, challenge assumptions and prove the result independently.
+- **Range:** borrow fitting methods from adjacent fields, such as statistics, information retrieval or
+  testing practice.
+
+In practice: state the outcome and its boundary, read the closest primary evidence, choose an
+existing method or explain the alternative, then name the independent proof, the cost and the
+stopping point. Set ambitious targets that can be tested, within the honesty rules below. A higher
+goal outside scope is a recommendation to the owner, not a change. Simple tasks need no planning
+ceremony.
+
+Write for a sceptical reviewer: every decision should be explainable from the repository alone.
+
+## Research
+
+Every approach decision cites `docs/RESEARCH-2026-12.md`, including the strongest contrary
+evidence. Redo the research before any major design change. Follow the
+[`research-decision` skill](.agents/skills/research-decision/SKILL.md).
+
+## Failures are loud
+
+Never turn an error into a skip, an empty answer or a zero. In an evaluation, an item that errors
+counts as a failure. A run that crashes or loses items exits nonzero, and its partial output is
+never reported. No silent fallback: if a configuration's model, index or database is missing, the
+run fails instead of switching method. Expected outcomes, such as a correct no-match answer, are
+not failures.
 
 ## Data and honesty rules
 
@@ -53,8 +82,10 @@ review or audit, and they inherit no authorisation.
 - No client, employer, prospect or personal data in code, fixtures, logs or the README.
 - No secrets in the repository. Configuration goes in `.env.example`; real values stay in ignored
   `.env` files.
-- Never invent results. README figures come only from a committed evaluation run, reported with
-  its question count. Design targets are labelled "Targets I set" and never shown as results.
+- Never invent results. Evaluations and README figures follow the
+  [`eval-results` skill](.agents/skills/eval-results/SKILL.md): figures come only from a committed
+  run, with their question count. Design targets are labelled "Targets I set" and never shown as
+  results.
 - The owner writes or checks every test question. The owner also writes the recall@k scorer or
   the no-match decision (at least one; the owner chooses) by hand, without AI help, and the
   README says which parts were hand-written.
@@ -63,6 +94,14 @@ review or audit, and they inherit no authorisation.
   query alias list, not each row.
 - No agent writes or edits the owner's hand-written part. Once the owner names the file and
   function, agents may only review it when asked.
+
+## Subagents
+
+Delegation routing and this PC's run limits are local rules, kept in `.agents/LOCAL.md` and the
+`luna-subagent` skill, which Git ignores. Follow them when they exist. Whatever the route, Claude
+plans, writes briefs, reviews every result and process itself, runs the verifying checks and keeps
+every action that needs the owner's authorisation. Subagents never review or audit, and they
+inherit no authorisation.
 
 ## Verification
 
@@ -74,19 +113,30 @@ review or audit, and they inherit no authorisation.
   no-match accuracy from the committed question set and listing data.
 - `docker compose up`, with a health check on the API.
 
-Heavy runs follow the local run limits. Docker containers, model inference and
-embedding builds count as heavy. Run the rule's PowerShell capacity check in the same command as
-each heavy launch, and run one heavy job at a time.
+Let a complete check run finish and collect every failure. Fix them in one batch, rerun the
+failures until they pass, then rerun the full set once. Heavy runs (Docker containers, model
+inference, embedding builds) go one at a time, under the local run limits.
+
+## Skills
+
+| Skill | Use | Published |
+| --- | --- | --- |
+| `research-decision` | Research and record an approach decision | yes |
+| `eval-results` | Run, commit and report an evaluation | yes |
+| `luna-subagent` | Delegation routing and briefs | no, local only |
+
+Canonical copies live outside this repository; `.claude/skills/` holds pointers to `.agents/skills/`.
 
 ## Where things live
 
 | Path | Holds | State |
 | --- | --- | --- |
 | `data/listings/` | Generated invented listings, with stale flags | in place |
+| `data/stress/` | Generated stress slice, its templates and query aliases | in place |
 | `data/questions/` | Hand-written test questions and their expected listing IDs | planned |
 | `src/` | Keyword and vector retrievers, answer and no-match logic, FastAPI app | in progress |
 | `eval/` | Scorer, evaluation runner and committed run outputs | planned |
-| `docs/adr/` | Decision records; `0001` is the charter | in place |
+| `docs/` | Plan, research and decision records; ADR `0001` is the charter | in place |
 | `docker-compose.yml` | One-command local stack | database service only |
 
 ## Phases

@@ -14,3 +14,8 @@ data/external/
 dist/
 build/
 docs/private/
+# Local-only agent setup: subagent routing and this PC's run limits
+.agents/LOCAL.md
+.agents/skills/luna-subagent/
+.claude/skills/luna-subagent/
+.claude/settings.local.json
