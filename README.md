@@ -5,7 +5,9 @@ UAE listings, cites the listings it used, and says so when nothing matches. Each
 against a set of questions written and checked by hand, so retrieval and answer quality are
 reported as numbers that anyone can re-run.
 
-Status: planning, nothing built yet.
+Status: in progress. The invented listings, the generated stress slice, the database loader and
+the keyword and parsed-filter retrievers are built. The question set, the vector
+retriever and the evaluation runner are not built yet.
 
 ## What this will show
 
