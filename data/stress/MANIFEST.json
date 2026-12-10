@@ -36,8 +36,8 @@
   },
   "sha256": {
     "listings.jsonl": "a7b6767b07766399ba3adf6ad9224dbc6609264431fac3561088d5a652594085",
-    "templates.json": "277cf61829c6b85344b69d239f73c896d8d0ecd4d34049eddadbdb650b3583a9",
-    "query_aliases.json": "c611b26e8ad714342fda4800e0d3a3248f173b2b1c8a0f5426c16387eead0c28",
-    "stress_slice.csv": "6bc1571d96f852d89aae7fe75b129bb70c68d7838d553feea68ba21dc2bc946b"
+    "templates.json": "fef6f5d742583a2d70d3147616f499950f4ad0eee1f6544430e146904ba1f673",
+    "query_aliases.json": "58d1df4208b34f6f40882915821f3ff47d9eddf842e8edfc39cc4746575bb2d8",
+    "stress_slice.csv": "e17526e32c4fcd749edd5133136bd4c1bd52515b627f45b053cdef0cc211dceb"
   }
 }

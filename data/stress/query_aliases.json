@@ -1,13 +1,13 @@
 {
-  "_label": "Query phrasings for the stress slice (generated from templates). Written as a buyer or tenant would type them. Disjoint from the description aliases in data/listings/MANIFEST.json, and no phrasing contains a canonical amenity name. Checked by the owner; the rows are not checked one by one.",
+  "_label": "Query phrasings for the stress slice (generated from templates). Written as a buyer or tenant would type them. Disjoint from the description aliases in data/listings/MANIFEST.json, and no phrasing contains a canonical amenity name. Checked by the owner; the rows are not checked one by one. The owner checked this file on 10 December 2026.",
   "aliases": {
     "balcony": [
       "veranda",
-      "outdoor terrace"
+      "sit-out area"
     ],
     "pets allowed": [
-      "pet ownership",
-      "animal-friendly rules"
+      "pets OK",
+      "dogs and cats welcome"
     ],
     "maid's room": [
       "live-in maid room",
@@ -79,7 +79,7 @@
     ],
     "tennis court": [
       "tennis facilities",
-      "tennis pitch"
+      "on-site tennis"
     ],
     "jogging track": [
       "jogging path",
@@ -103,7 +103,7 @@
     ],
     "games room": [
       "recreation room",
-      "game room"
+      "entertainment room"
     ],
     "smart home system": [
       "home automation",
@@ -114,8 +114,8 @@
       "solar energy system"
     ],
     "gated community": [
-      "guarded compound",
-      "secure complex"
+      "gated estate",
+      "compound with a gatehouse"
     ],
     "rooftop terrace": [
       "roof deck",
@@ -159,7 +159,7 @@
     ],
     "lift access": [
       "passenger lift",
-      "elevator service"
+      "elevators in the building"
     ]
   }
 }
