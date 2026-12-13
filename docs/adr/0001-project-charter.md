@@ -1,7 +1,7 @@
 # ADR-0001: Project charter
 
-**Status:** Proposed
-**Date:** 2026-12-09
+**Status:** Accepted (minimum version in progress)
+**Date:** 2026-12-09 (updated 2026-12-11)
 **Decision owner:** Repository owner
 
 ## Context
@@ -12,7 +12,7 @@ has built an LLM assistant in production, but its quality figures are design tar
 measurements, and no public code shows an evaluation. This repository closes that gap with a
 system a reviewer can run.
 
-Status of the work: nothing is built. Docker is installed and approved for local prototypes. The
+Status of the work on 9 December 2026: nothing is built. Docker is installed and approved for local prototypes. The
 build also needs a small local embedding model, whose download needs the owner's approval with its
 name, source and size.
 
@@ -23,8 +23,7 @@ Build a property-enquiry assistant over invented UAE listings, in two phases.
 **Minimum version (about 5 working days).**
 - 300+ invented listings, including stale (sold or let) ones.
 - 60-80 questions written or checked by the owner, including no-match and stale cases.
-- A keyword baseline and pgvector embeddings, compared on recall@k, supported answers and correct
-  no-match answers.
+- A keyword baseline (Okapi BM25), pgvector embeddings, and rule-based SQL parsed filters, compared on recall@k, supported answers and correct no-match answers.
 - FastAPI, PostgreSQL with pgvector, and Docker Compose, started with one command.
 
 **Full version (+4-5 days, not committed).**
@@ -54,10 +53,10 @@ published figure before a committed evaluation run.
 - The minimum version runs with one command under Docker Compose.
 - The evaluation command reproduces the reported figures from a committed run, with the question
   set and listing data in the repository.
-- The keyword baseline and the vector retrieval are both reported, with recall@k, supported-answer
-  rate and no-match accuracy, each with its question count.
-- The owner's hand-written scorer and no-match decision are in the repository, and the README
-  says which parts were hand-written.
+- The keyword baseline, the vector retrieval and the parsed filters are reported, with recall@k,
+  supported-answer rate and no-match accuracy, each with its question count.
+- The owner's hand-written part (the recall@k scorer, the no-match decision, or both) is in the
+  repository, and the README says which parts were hand-written.
 - The README reports only measured figures. Design targets are labelled "Targets I set".
 
 ## Consequences

@@ -7,8 +7,10 @@ reviewer can re-run, not a claim.
 
 Status: **active, flagship, build first.** The plan is `docs/PLAN-2026-12.md`; the research and
 its decision log are `docs/RESEARCH-2026-12.md`. Docker is installed and approved for local
-prototypes (remove containers afterwards); downloading the embedding model still needs the
-owner's approval, with its name, source and size. "Active" means this is the project to build
+prototypes (remove containers afterwards). On 11 December the owner approved downloading
+`Qwen/Qwen3-Embedding-0.6B` at its pinned revision, the pinned TEI CPU image and LIMIT-small
+(research D28); any other model, image or dataset still needs the owner's approval, with its name,
+source and size. "Active" means this is the project to build
 next. A "parked" repository is plan and research only, with no build until the owner says so.
 
 Precedence: the owner's current instruction, then this guide, then skills and other docs.

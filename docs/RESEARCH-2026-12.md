@@ -1,7 +1,7 @@
 # Research for the minimum version (December 2026)
 
-**Status:** runs A, B and C of the research, plus the parent's decision log (section 5). Not a decision record on its own; section 5 holds the decisions. Runs A and B were written by research subagents (Haiku 5.5, `xhigh`), one after the other. Run C (10 December 2026) has four rounds, Q13 to Q21 and C13 to C20, written by research subagents (Haiku 5.5, `high` or `xhigh`) and reviewed by the parent. The parent re-checked the figures the decisions rest on, wrote the near-ceiling simulation addendum (Q13) and scored the MTEB results repository itself (Q19).
-**Date:** 9 December 2026 (planned date). Run A and run B sources were read on 10 December 2026, not 9 December; run C sources were also read on 10 December 2026. Each source line gives its own read date.
+**Status:** runs A, B, C and D of the research, plus the parent's decision log (section 5). Not a decision record on its own; section 5 holds the decisions. Runs A and B were written by research subagents (Haiku 5.5, `xhigh`), one after the other. Run C (10 December 2026) has four rounds, Q13 to Q21 and C13 to C20, written by research subagents (Haiku 5.5, `high` or `xhigh`) and reviewed by the parent. Run D (11 December 2026, Q22, C21 and D28) was executed directly by the parent session (a non-Claude parent per `luna-subagent/SKILL.md` line 110) after checking Hugging Face and GitHub primary APIs directly for the Qwen4 release. The parent re-checked the figures the decisions rest on, wrote the near-ceiling simulation addendum (Q13) and scored the MTEB results repository itself (Q19).
+**Date:** 9 December 2026 (planned date). Run A and run B sources were read on 10 December 2026, not 9 December; run C sources were also read on 10 December 2026; run D sources were read on 11 December 2026. Each source line gives its own read date.
 **Method:** runs A and B found sources by web search, then read them through WebFetch, which returns a summary from a small model rather than the page text. Run C read more of its sources directly: arXiv HTML pages, raw source files on GitHub, registry manifests and Hugging Face API records, read with curl or the built-in browser. Where a paper was only available as a PDF, it was fetched to a scratch folder outside the repository, converted to text with pdftotext and deleted afterwards. Each source line says how it was read: full text, raw source, abstract, summarising fetch, or a worked calculation. Claims were checked against the primary page where possible. A claim that rests on a search snippet, an aggregator or an unconfirmed summary is marked **UNVERIFIED**. In runs A and B, Smucker, Allan and Carterette (2007) and Sakai's topic-set-size work could not be read in full (ACM returned 403; a Springer login redirect blocked Sakai; the saved Smucker PDF could not be rendered). Run C read Smucker et al. (2007), Sakai and Shang (2016) and Sakai (2016, SIGIR) in full (Q13); Sakai's 2016 journal paper and Brown, Cai and DasGupta (2001) remain unread. No datasets, models or images were downloaded; registry and API reads fetched metadata, and the MTEB sweep read per-task score files (Q19). Run C also committed two simulation scripts and the MTEB sweep script under `docs/research/`, and changed the plan and `docs/README.md`. Where a statement in runs A and B differs from run C's decisions, section 5 (D15 to D27) governs; entries in sections 2 to 4 from runs A and B are kept as they were read, with a pointer where run C supersedes a method line.
 
 **How to read it:** **UNVERIFIED** marks a claim not confirmed on its primary page. Strength ratings are defined in the shared rules: **Strong** (well evidenced by primary sources and applies directly at this scale), **Moderate** (credible and partly applies, or applies with caveats), **Weak** (plausible but thinly evidenced, or does not apply at this scale). Ratings are for the argument, not for whether this project agrees with it.
@@ -29,6 +29,7 @@
 - **Q19. Embedding models and serving as of December 2026.** Is there an open model, released or updated in 2026, that beats Qwen3-Embedding-0.6B on MTEB(eng, v2) retrieval within the size and serving limits? Plan sections 1 (architecture), 7 (backlog) and 8 (versions).
 - **Q20. Natural-language search over structured listings, and BM25 in Postgres.** Is there a standard method or benchmark for text-to-filter search, or a BM25 extension in the pinned pgvector image? Plan sections 1 (parsed filters and keyword baseline), 7 (backlog) and 8 (versions).
 - **Q21. Evaluation methods as of December 2026: tests, LLM labels, abstention and citation.** Do 2025 to 2026 sources change the test, the label route, the no-match reporting or the citation check? Plan sections 3 (question set), 4 (evaluation metrics) and 6 (results table).
+- **Q22. Qwen4 release (December 2026) and applicability to embeddings, reranking, parsing, or generation.** Did Qwen4 release an embedding/reranker model or an on-device text/VLM checkpoint usable within this laptop's hardware and TEI serving limits? Plan sections 1 (architecture, model choices), 7 (backlog) and 8 (versions).
 
 ## 2. Evidence
 
@@ -616,6 +617,22 @@ Sources:
 
 Bearing on the plan: Holds: the paired t-test with Holm (D15), the Clopper-Pearson proportions (D16), and the owner's labels as the reference set. Model-drafted labels are not used in the reference; if any are used, the owner checks each one and the route is recorded (D25). Changes (D26): the cited-set rule, which the owner chooses before the frozen run, with the answerable attempt rate, the answered-set hit rate, and the counts of wrong citations and omitted listings. The checker is unchanged and stays the only supported-answer measure. Contrary evidence to weigh: Urbano's Section 4.3 (explicit models), and Otero et al.'s finding that Holm and Bonferroni procedures fall well below nominal at small topic counts, which is the power cost that D17 and D18 already state.
 
+### Q22. Qwen4 release (December 2026) and applicability to embeddings, reranking, parsing, or generation
+
+Pre-registered condition: replaces `Qwen/Qwen3-Embedding-0.6B` if Qwen4 released an Apache-2.0 or MIT embedding model within the laptop weight/TEI serving bounds, or adds a local Qwen4 LLM parser/answerer if it fits inside 8 GB VRAM / 23.4 GB RAM cleanly without paid API calls. Moves to the full-version backlog if Qwen4 has no embedding/reranker model and exceeds local minimum-version hardware or API rules.
+
+*What Qwen4 released (primary APIs checked 11 Dec 2026).* The official `Qwen/qwen4` Hugging Face collection holds exactly two checkpoints (`createdAt` 3 December 2026, `lastModified` 8 December 2026, Apache-2.0): `Qwen/Qwen4-35B-A3B` and `Qwen/Qwen4-35B-A3B-FP8`. Both carry `pipeline_tag: image-text-to-text` and `architectures: ["Qwen4MoeForConditionalGeneration"]` (`model_type: qwen4_moe`), with a hybrid Gated DeltaNet + Qwen Sparse Attention (QSA) backbone and a 1,048,576-token context window. No `Qwen4-Embedding`, `Qwen4-Reranker`, or sub-35B dense Qwen4 checkpoint exists on Hugging Face (`author=Qwen&search=Embedding` lists only `Qwen3-Embedding-{0.6B, 4B, 8B}` from June 2025 and `Qwen3-VL-Embedding-{2B, 8B}` from January 2026; `author=Qwen&search=Reranker` lists only `Qwen3-Reranker-{0.6B, 4B, 8B}` and `Qwen3-VL-Reranker-{2B, 8B}`). Alibaba's cloud flagship `Qwen4-Max` is API-only.
+
+*Size, memory and serving incompatibility.* Although `Qwen4-35B-A3B` activates only ~3.8B parameters per token, it includes ~35B MoE parameters plus a 20.5B Per-Layer N-gram Embedding (PLE) table and a 2B MTP layer: `56,823,261,843` total parameters in `config.json`/HF metadata, requiring `113,651,836,704` bytes (`113.65 GB`) across 33 BF16 safetensors files. Even Unsloth's quantized GGUFs (`unsloth/Qwen4-35B-A3B-GGUF`) total `35.18 GB` at `UD-Q4_K_M` (`23.66 GB + 11.52 GB`) and `21.27 GB` even at extreme 1-bit `UD-IQ1_S` (`9.75 GB + 11.52 GB`), leaving almost no headroom on a laptop with `8 GB` GPU VRAM and `23.4 GB` system RAM (`30.3 GB` virtual memory measured free) once OS, Docker, PostgreSQL, and KV cache run. Furthermore, `text-embeddings-inference` (`v1.10.1`, still the latest GitHub release on 11 December 2026) supports `Qwen3` (`0.6B`, `4B`, `8B`) and `MongoDB/voyage-4-nano` (`346M`, `qwen3` arch, `custom_code`), not `qwen4_moe` causal VLMs.
+
+Sources:
+- Hugging Face API, official Qwen recent models, Qwen embedding search, Qwen reranker search, and `collections/Qwen/qwen4`, read directly via curl on 11 Dec 2026. https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=40 , https://huggingface.co/api/collections/Qwen/qwen4 .
+- `Qwen/Qwen4-35B-A3B` raw `README.md`, raw `config.json`, model API metadata and `tree/main`, read directly via curl on 11 Dec 2026 (`56,823,261,843` params, `113,651,836,704` bytes). https://huggingface.co/Qwen/Qwen4-35B-A3B .
+- `unsloth/Qwen4-35B-A3B-GGUF` `tree/main` file sizes and Hugging Face blog "Welcome Qwen 4: Cutting-edge intelligence on-device" (4 Dec 2026), read directly via curl on 11 Dec 2026. https://huggingface.co/blog/qwen4 , https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF .
+- Hugging Face `text-embeddings-inference` GitHub releases API and `v1.10.1` raw `README.md`, read directly via curl on 11 Dec 2026. https://github.com/huggingface/text-embeddings-inference/releases/tag/v1.10.1 .
+
+Bearing on the plan: feeds D28. `Qwen/Qwen3-Embedding-0.6B` holds as the minimum version's embedding model. `Qwen4-35B-A3B` cannot be used for embeddings or local minimum-version inference on this laptop, and instead enters the full-version backlog as a hosted LLM candidate (`qwen4-35b-a3b` / `qwen4-max` via Qwen Cloud) for the LLM filter-parser and answer-generation comparisons.
+
 ## 3. Contrarian views
 
 Short source names refer to full entries in section 2, except the sources listed at the end of this section (Geirhos et al., Bangachev et al., and the LIMIT generator code).
@@ -820,6 +837,16 @@ Short source names refer to full entries in section 2, except the sources listed
 
 *Settled by:* reading Brown, Cai and DasGupta (2001) in full, including its coverage tables and boundary section (full text not reached; the publisher blocked automated access), then a worked calculation on the owner's likely rates. The criterion is the owner's choice, not a measurement.
 
+### C21. "Use Qwen4-35B-A3B anyway—either 1-bit quantized locally for parsing/answers or via Qwen Cloud API."
+
+*Steelman.* Qwen4-35B-A3B is Apache-2.0, posts strong reasoning and tool-calling results with only ~3.8B active parameters per token, and Qwen Cloud serves `qwen4-35b-a3b` via an API. Running Qwen4 as the query filter parser or answer generator would showcase the latest December 2026 architecture and close unseen-phrasing gaps that the rule parser misses (C6).
+
+*Rating: Moderate (for full version); Weak (for minimum-version embeddings).* For embeddings, there is no Qwen4 embedding checkpoint at all, and TEI `v1.10.1` cannot serve `qwen4_moe`. For parsing/answers locally, `UD-Q4_K_M` (`35.18 GB`) exceeds `23.4 GB` RAM + `8 GB` VRAM and even `UD-IQ1_S` (`21.27 GB`) leaves minimal headroom for Docker/Postgres and degrades quality unmeasured; via Qwen Cloud API, it requires a paid key, per-call cost, and non-local repeatability checks (`D5`, `D8`, `C6`).
+
+*If right:* Qwen4 belongs in the full-version head-to-head parser/answer comparison (after 22 Dec checkpoint, with explicit API cost and repeat-run tracking), not inside the offline minimum-version baseline.
+
+*Settled by:* the Q22 Hugging Face API check (confirming no Qwen4 embedding model exists and `56.8B` total parameters), plus any future full-version experiment logging wrong/dropped/invented filters across three repeat runs of `qwen4-35b-a3b` beside the rule parser.
+
 Source used only in this section:
 - Geirhos, R., et al., "Shortcut Learning in Deep Neural Networks". Nature Machine Intelligence (perspective article, per the arXiv page; year not stated there); arXiv:2004.07780, submitted 16 Apr 2020, v5 21 Nov 2023. https://arxiv.org/abs/2004.07780 . Read 10 Dec 2026 (abstract, summarised). The page does not say that benchmarks can be solved by exploiting generation rules, so C4 relies on the general definition only.
 - Bangachev, K., Bresler, G., Kogan, J., Polyanskiy, Y., "Is Dimensionality a Barrier for Retrieval Models?", arXiv:2605.23556, submitted 22 May 2026; no venue shown. https://arxiv.org/abs/2605.23556 . Read 10 Dec 2026 (summarising fetch of abstract). The abstract gives O(k log(n/k)) for the dimension and Θ(k^-1/2) for the maximal margin; it does not name LIMIT.
@@ -883,6 +910,9 @@ Sources used only in C13 to C20:
 | Bayesian region of practical equivalence | Posterior probabilities; can say "equivalent" | Still a threshold; prior choice at 44 questions; no post hoc guard in the source | C13 (Benavoli et al. 2017); D15 | no |
 | McNemar exact test on no-match outcomes | A paired test for the no-match decisions | At 16 no-match questions, p below 0.05 needs a 6 to 0 split; counts are reported instead | Q13 round 1 review; D16 | yes |
 | Effect sizes and intervals only, with no decision rule | Avoids dichotomous "significant" wording (Sakai 2016) | Gives up the declared test that guards ordering claims against post hoc choice | C13 (Sakai 2016; Nosek et al. 2018); D15 | yes |
+| `Qwen/Qwen4-35B-A3B` (local 1-bit/4-bit GGUF) | Latest Dec 2026 Apache-2.0 MoE LLM (~3.8B active) for parsing/answers | Not an embedding model; `35.18 GB` (Q4_K_M) / `21.27 GB` (IQ1_S) overflows or saturates 8 GB VRAM + 23.4 GB RAM; unsupported by TEI | Q22 (`tree/main`, HF blog); C21; D28 | no |
+| Qwen4 (`qwen4-35b-a3b` / `qwen4-max` via Qwen Cloud API) | Managed frontier Qwen4 reasoning/tool calling for LLM parser or answerer | Needs paid API key and cost tracking; not local or deterministic; backlog item for 22 Dec | Q22 (`README.md`); C21; D28 | no (backlog) |
+| `Qwen/Qwen3-VL-Embedding-2B` (Jan 2026) | 2026 Qwen multimodal embedding checkpoint (`2.13B` BF16 params) | `~4.26 GB` BF16 exceeds `1.2 GB` weight limit and targets image-text multimodal tasks | Q22 (HF API); D27 | no |
 
 Source details are in section 2 (Q1 to Q12) and section 3. The 9-point figure is a worked calculation from an assumed SD of 0.3, not a measured value. A hold-out split is a design option; the choice belongs to the owner, and this run gives no rule.
 
@@ -891,6 +921,11 @@ Run B rows are based on the evidence in section 2 (Q7 to Q12) and section 3 (C6 
 The rows rest on section 2 (Q13 to Q21) and section 3 (C13 to C20). Each figure in a row is the one those entries cite. The MTEB means come from the parent's sweep of the MTEB results repository (Q19). Each row is an alternative that run C considered and did not adopt, or adopted only as an owner option or a backlog item; D15 to D27 record the decision for each.
 
 ## 5. Decision log
+
+**D0 (pre-research & implementation choices recorded 9–10 December 2026; backfilled 11 December 2026).**
+- Embedding switch (9 Dec, commit `1099df5`): switched planned embedding model from `BAAI/bge-small-en-v1.5` (`384`d, `sentence-transformers`) to `Qwen/Qwen3-Embedding-0.6B` (`1,024`d/`256`d, TEI CPU default + optional GPU profile), moved checkpoint from 21 to 22 Dec, and mandated no agent edits the owner's hand-written part.
+- Predicate & LIMIT addition (9 Dec, commit `21e831b`): moved rule-based parsed filters from backlog into minimum version, added canonical `amenities` + alias descriptions, added `data/stress/` template slice, Appendix F metrics, and optional `LIMIT-small` check.
+- Skeleton & implementation choices (9–10 Dec, commits `9a13450`, `6bc6eb3`): pinned Python `3.15.3`, enforced LF endings in `.gitattributes` to protect `listings.jsonl` SHA-256 on Windows, fixed `src/documents.py::listing_text` format, and expanded `src/retrieval/parser.py` predicates (`property_types`, `buildings`, `bedrooms_any`, `bedrooms_min`, `bedrooms_max`, `wants_available`) beyond the initial summary list in plan §1.
 
 Written by the parent session on 10 December 2026, after reviewing runs A and B. The parent confirmed that all
 fourteen arXiv IDs run A cites resolve to the stated titles and dates, and re-read the LIMIT figures in Table 4 and
@@ -1289,6 +1324,14 @@ conservative interval for single means, because every standard interval under-co
 gate that checks the model card's published scores without a download) and D23 (exact matching in the parsed-filters
 arm). Round 4 found no newer model, benchmark or method that changes the minimum version (D24, D25, D27).
 
+### Run D decision (D28, 11 December 2026)
+
+**D28. Qwen4 cannot replace Qwen3-Embedding-0.6B in the minimum version; Qwen4-35B-A3B enters the full-version backlog as a hosted LLM candidate. Holds (D27 stands); backlog grows.**
+- Why: primary Hugging Face API checks (`11 Dec 2026`, Q22) show `Qwen/qwen4` contains only `Qwen/Qwen4-35B-A3B` and `Qwen/Qwen4-35B-A3B-FP8` (`image-text-to-text`, `qwen4_moe`, `56.82B` total parameters including `20.5B` PLE n-gram table = `113.65 GB` BF16, `35.18 GB` `UD-Q4_K_M`, `21.27 GB` `UD-IQ1_S`). No `Qwen4-Embedding` or `Qwen4-Reranker` model exists, and TEI `v1.10.1` does not serve `qwen4_moe`. Local execution exceeds 8 GB VRAM and saturates 23.4 GB RAM.
+- Plan change: minimum-version retrieval continues on `Qwen/Qwen3-Embedding-0.6B` via TEI `cpu-1.10.1`. Section 7 (full-version backlog) adds `Qwen4-35B-A3B` (via Qwen Cloud API, with paid-API approval and cost tracking) as an optional comparator for the LLM filter parser (`D8`/`C6`) and LLM answerer (`C3`).
+- Strongest contrary: C21 (local 1-bit `UD-IQ1_S` GGUF or Qwen Cloud API could power an LLM parser/answerer now). Rejected for minimum version because Qwen4 does not solve embedding retrieval, paid external APIs are out of scope for the free offline baseline, and a 21.3 GB 1-bit model risks quality degradation and OOM beside Docker/Postgres.
+- Owner approvals recorded (11 December 2026; confirmed by the owner on 13 December): Docker confirmed moved to `D:` (`D:\Docker\DockerDesktopWSL`); downloads approved (`Qwen3-Embedding-0.6B`, TEI `cpu-1.10.1`, optional `LIMIT-small`); Friday manual sanity queries approved. Owner choices remaining before Tue 15 Dec freeze: primary `recall@k` definition (`D19`), hand-written module choice + threshold (`D7`), cited-set rule (`D26`), and checking/freezing the question set (`D20`/`D25`).
+
 **Owner decisions run C adds:** the recall definition (D19); the label protocol and blind re-label (D20); the label
 route (D25); the cited-set rule (D26); the Monday approvals with their sizes (D21); whether embedding linking gets a
 development phrase list (D23); scipy instead of the standard-library route, if preferred (D15).
@@ -1303,3 +1346,26 @@ development phrase list (D23); scipy instead of the standard-library route, if p
 - The owner gains about 1 to 3 hours for the blind re-label and the written match criteria.
 - If Tuesday slips, the first cut is D26's figures (3) and (4), then the plural-only BM25 row, each stated in the
   README as not run. No date moves.
+
+### Record notes (13 December 2026)
+
+Written by Claude on 13 December 2026, when the decision register (`docs/DECISIONS.md`) and the plan's
+open decisions (plan section 9) were added. No entry above is changed.
+- D15 says `pyproject.toml` keeps no runtime dependency. That refers to the statistics route: no
+  scipy. The API's own packages (FastAPI, psycopg, pgvector, httpx and uvicorn) are not statistics
+  dependencies, and pinning them does not change D15.
+- Run D (Q22, C21 and D28) was written on 11 December by a parent session that was not Claude.
+  On 13 December Claude re-checked the claims D28 rests on, reading Hugging Face and GitHub API
+  metadata with curl (no weights downloaded). They hold. Qwen's models on Hugging Face include no
+  Qwen4 embedding or reranker model: the embedding models are Qwen3-Embedding 0.6B, 4B and 8B (June
+  2025) and Qwen3-VL-Embedding 2B and 8B (January 2026). The only Qwen4 checkpoints are
+  `Qwen/Qwen4-35B-A3B` and its FP8 copy (`image-text-to-text`, created 3 December 2026).
+  `Qwen/Qwen4-35B-A3B` has 56,823,261,843 parameters (`qwen4_moe`, Apache-2.0). Its 33 safetensors
+  files total 113,646,722,552 bytes, about 5.1 MB less than D28's figure; both round to 113.65 GB.
+  The latest TEI release is still v1.10.1 (2 December 2026). The pinned embedding revision `97b0c614`
+  is still the model's current revision, Apache-2.0 and not gated. Not re-checked: the GGUF sizes,
+  the Hugging Face blog post, the TEI README's model list and the memory figures.
+  D28 changes no minimum-version choice.
+- D0 lists the parser predicates added on 10 December. A reason was written for building names
+  only: direct look-up questions name a building. None was written for the property-type predicate
+  or for the bedroom range, minimum and maximum forms.
