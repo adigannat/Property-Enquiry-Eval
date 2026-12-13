@@ -138,7 +138,7 @@ Canonical copies live outside this repository; `.claude/skills/` holds pointers 
 | `data/questions/` | Hand-written test questions and their expected listing IDs | planned |
 | `src/` | Keyword and vector retrievers, answer and no-match logic, FastAPI app | in progress |
 | `eval/` | Scorer, evaluation runner and committed run outputs | planned |
-| `docs/` | Plan, research and decision records; ADR `0001` is the charter | in place |
+| `docs/` | Plan, research and decision records; ADR `0001` is the charter; `ROADMAP.md` tracks progress, updated in the same commit as the work | in place |
 | `docker-compose.yml` | One-command local stack | database service only |
 
 ## Phases

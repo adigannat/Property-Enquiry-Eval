@@ -15,6 +15,8 @@ Index of the documents in this repository.
 
 - [Plan: minimum version, 10 to 16 December 2026](PLAN-2026-12.md): the minimum-version plan (architecture,
   data, question set, evaluation and the day-by-day schedule). In progress.
+- [Roadmap](ROADMAP.md): status of every remaining task to the finish line, who does it, what it waits
+  on and the evidence for each status.
 
 ## Research
 
