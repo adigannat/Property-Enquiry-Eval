@@ -3,7 +3,13 @@ name = "property-enquiry-eval"
 version = "0.1.0"
 description = "Measured property-enquiry assistant over invented UAE listings."
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "fastapi==0.166.0",
+    "httpx==0.29.0",
+    "pgvector==0.5.1",
+    "psycopg[binary]==3.3.10",
+    "uvicorn==0.56.0",
+]
 
 [tool.ruff]
 line-length = 100
