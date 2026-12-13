@@ -5,7 +5,13 @@ import math
 import pytest
 
 from src.listings import read_listings
-from src.retrieval.bm25 import BM25, from_listings, tokenize
+from src.retrieval.bm25 import (
+    BM25,
+    fold_plural_token,
+    from_listings,
+    tokenize,
+    tokenize_plural_folded,
+)
 
 # Hand reasoning for CORPUS: N = 3. Lengths: A = 3, B = 3, C = 1, so avgdl = 7 / 3.
 # Document frequencies: sea = 2 (A, B), view = 2 (A, B), balcony = 1 (A), gym = 1 (C).
@@ -124,3 +130,22 @@ def test_real_listings_return_five_hits_and_repeat_identically() -> None:
     assert len(first) == 5
     assert index.search("sea view balcony", 5) == first
     assert first == from_listings(read_listings()).search("sea view balcony", 5)
+
+
+def test_plural_folding_handles_regular_plurals_and_keeps_singular_s_words() -> None:
+    assert fold_plural_token("wardrobes") == "wardrobe"
+    assert fold_plural_token("views") == "view"
+    assert fold_plural_token("pets") == "pet"
+    assert fold_plural_token("facilities") == "facility"
+    assert fold_plural_token("ranches") == "ranch"
+    unchanged = ("access", "business", "fitness", "wellness", "status", "tennis", "mews", "yas")
+    for token in unchanged:
+        assert fold_plural_token(token) == token
+
+
+def test_plural_folded_bm25_matches_wardrobe_against_wardrobes() -> None:
+    docs = [("A", "built-in wardrobes"), ("B", "fitted wardrobe")]
+    raw = BM25(docs).search("wardrobe", 5)
+    folded = BM25(docs, tokenizer=tokenize_plural_folded).search("wardrobe", 5)
+    assert [doc_id for doc_id, _ in raw] == ["B"]
+    assert {doc_id for doc_id, _ in folded} == {"A", "B"}

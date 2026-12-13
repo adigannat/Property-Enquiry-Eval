@@ -16,7 +16,7 @@ import argparse
 import math
 import re
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import Any
 
 from src.documents import listing_text
@@ -25,16 +25,42 @@ from src.listings import read_listings
 K1 = 1.2
 B = 0.75
 
+_PLURAL_KEEP: frozenset[str] = frozenset({"does", "mews", "minus", "plus", "status", "tennis"})
+
 
 def tokenize(text: str) -> list[str]:
     """Return the lower-cased runs of ASCII letters and digits. No stemming, no stop words."""
     return re.findall(r"[a-z0-9]+", text.lower())
 
 
+def fold_plural_token(token: str) -> str:
+    """Fold regular English plural suffixes on a single token (research D22)."""
+    if len(token) <= 3 or token in _PLURAL_KEEP or token.endswith(("ss", "us", "is")):
+        return token
+    if len(token) > 4 and token.endswith("ies"):
+        return token[:-3] + "y"
+    if len(token) > 4 and token.endswith(("ches", "shes", "sses", "xes", "zes")):
+        return token[:-2]
+    if token.endswith("s"):
+        return token[:-1]
+    return token
+
+
+def tokenize_plural_folded(text: str) -> list[str]:
+    """Tokenize with regex ``[a-z0-9]+`` and apply pre-frozen plural-only folding (research D22)."""
+    return [fold_plural_token(token) for token in tokenize(text)]
+
+
 class BM25:
     """A BM25 index over (doc_id, text) pairs, with scores computed from precomputed counts."""
 
-    def __init__(self, docs: Sequence[tuple[str, str]], k1: float = K1, b: float = B) -> None:
+    def __init__(
+        self,
+        docs: Sequence[tuple[str, str]],
+        k1: float = K1,
+        b: float = B,
+        tokenizer: Callable[[str], list[str]] = tokenize,
+    ) -> None:
         """Index the documents.
 
         Raise ValueError for an empty corpus, duplicate ids, k1 < 0 or b outside 0 to 1.
@@ -51,12 +77,13 @@ class BM25:
             raise ValueError(f"duplicate document ids: {duplicates}")
         self._k1 = k1
         self._b = b
+        self._tokenizer = tokenizer
         self._n = len(docs)
         self._term_counts: dict[str, Counter[str]] = {}
         self._lengths: dict[str, int] = {}
         document_frequency: Counter[str] = Counter()
         for doc_id, text in docs:
-            tokens = tokenize(text)
+            tokens = self._tokenizer(text)
             counts = Counter(tokens)
             self._term_counts[doc_id] = counts
             self._lengths[doc_id] = len(tokens)
@@ -77,7 +104,7 @@ class BM25:
         counts = self._term_counts[doc_id]
         length = self._lengths[doc_id]
         total = 0.0
-        for term in tokenize(query):
+        for term in self._tokenizer(query):
             tf = counts.get(term, 0)
             if tf == 0:
                 continue
@@ -93,7 +120,7 @@ class BM25:
         """
         if k < 1:
             raise ValueError(f"k must be at least 1, got {k}")
-        if not tokenize(query):
+        if not self._tokenizer(query):
             return []
         hits: list[tuple[str, float]] = []
         for doc_id in self._term_counts:
@@ -104,9 +131,12 @@ class BM25:
         return hits[:k]
 
 
-def from_listings(rows: Sequence[dict[str, Any]]) -> BM25:
+def from_listings(
+    rows: Sequence[dict[str, Any]],
+    tokenizer: Callable[[str], list[str]] = tokenize,
+) -> BM25:
     """Index listing rows, one document per listing: (listing_id, listing_text(row))."""
-    return BM25([(row["listing_id"], listing_text(row)) for row in rows])
+    return BM25([(row["listing_id"], listing_text(row)) for row in rows], tokenizer=tokenizer)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
