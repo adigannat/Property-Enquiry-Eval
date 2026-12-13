@@ -1,7 +1,7 @@
 # ADR-0001: Project charter
 
 **Status:** Accepted (minimum version in progress)
-**Date:** 2026-12-09 (updated 2026-12-11)
+**Date:** 2026-12-09 (updated 2026-12-11 and 2026-12-13; accepted by the owner on 2026-12-13)
 **Decision owner:** Repository owner
 
 ## Context
@@ -62,6 +62,7 @@ published figure before a committed evaluation run.
 ## Consequences
 
 - The embedding-model download waits for the owner's approval, given its name, source and size.
+  The owner gave it on 11 December 2026 (research D28).
 - Every figure depends on the 60-80 hand-written questions, so their quality limits what the
   numbers mean. The question set is committed so that reviewers can check it.
 - The full version is not committed. It is a planned extension, decided at the checkpoint.

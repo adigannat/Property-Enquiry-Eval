@@ -1,6 +1,7 @@
 # Decision register
 
-Every approach decision in this repository, one line each, with its current status. The reasons,
+Every decision in the research decision log, one line each, with its current status. Plan choices
+that never received a D-number are listed under Record gaps. The reasons,
 the evidence and the strongest contrary view for each decision are in the decision log, section 5 of
 [`RESEARCH-2026-12.md`](RESEARCH-2026-12.md). This file is the index to that log, not a replacement
 for it. The charter is [ADR-0001](adr/0001-project-charter.md), and the plan is
@@ -65,7 +66,7 @@ needs its own approval, with its name, source and size (AGENTS.md).
 | 11 Dec, confirmed 13 Dec | Docker's disk image on `D:` (`D:\Docker\DockerDesktopWSL`) | D28; plan §1 |
 | 11 Dec, confirmed 13 Dec | Downloads: `Qwen/Qwen3-Embedding-0.6B` at revision `97b0c614`, the TEI image `cpu-1.10.1` at its pinned digest, and LIMIT-small (optional) | D28; plan §5 |
 | 11 Dec, confirmed 13 Dec | Friday's manual sanity queries | D28 |
-| 11 Dec, confirmed 13 Dec | The charter, ADR-0001, accepted | ADR-0001 |
+| 13 Dec | The charter, ADR-0001, accepted. Another session had set its status to Accepted on 11 December with no recorded acceptance | ADR-0001 |
 
 ## Record gaps
 
@@ -77,3 +78,11 @@ Known gaps in the record on 13 December 2026. Close each in a commit that says h
 - D0 lists the parser predicates added when the parser was built on 10 December. A reason was
   written for building names only: direct look-up questions name a building. None was written for
   the property-type predicate or for the bedroom range, minimum and maximum forms.
+- Some plan choices have no D-number. The plan gives a reason for one: about 20% of listings are
+  stale so that stale-listing questions can be tested (plan §2). It gives none for the k values 1, 3
+  and 5, the question-type mix (plan §3), or the ranking of listings that pass the parsed filters by
+  vector similarity, with the vector fallback. The plan calls that ranking its assumption, not a
+  tested choice (plan §1).
+- Friday's plan checks need three BM25 queries and three predicate queries chosen by the owner
+  (plan §5). The commit that built them (`6bc6eb3`) says the owner had not yet chosen them. The
+  record does not say whether they were chosen or run after the owner's approval on 11 December.

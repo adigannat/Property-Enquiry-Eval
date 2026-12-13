@@ -5,10 +5,11 @@ Index of the documents in this repository.
 ## Decision records
 
 - [ADR-0001: Project charter](adr/0001-project-charter.md): purpose, status, scope, the minimum and
-  full versions, and the definition of done. Accepted; written 9 December 2026, updated 11 December.
+  full versions, and the definition of done. Accepted by the owner on 13 December 2026; written
+  9 December, updated 11 and 13 December.
 
-- [Decision register](DECISIONS.md): every approach decision (D0 to D28), one line each, with its
-  status (in force, superseded or open) and the gaps in the record.
+- [Decision register](DECISIONS.md): every decision in the research log (D0 to D28), one line each,
+  with its status (in force, superseded or open), the owner's approvals and the gaps in the record.
 
 ## Plans
 
