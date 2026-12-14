@@ -13,12 +13,18 @@ import argparse
 import os
 import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 import psycopg
 
+from src.embeddings import FULL_DIM
+from src.retrieval import vector
 from src.retrieval.parser import Filters, parse
+from src.retrieval.vector import distance_sql, query_param
+
+# Large enough to return every listing from the vector fallback.
+ALL_LISTINGS = 100_000
 
 _CAP_COLUMNS: dict[str, str] = {
     "price_aed": "price_aed",
@@ -36,8 +42,15 @@ class ParsedResult:
     fallback: bool
 
 
-def build_sql(filters: Filters) -> tuple[str, list[Any]]:
-    """Return the query and its parameters. Values only ever travel as %s parameters."""
+def build_sql(
+    filters: Filters, rank_vector: Sequence[float] | None = None
+) -> tuple[str, list[Any]]:
+    """Return the query and its parameters. Values only ever travel as %s parameters.
+
+    With ``rank_vector``, passing listings are ranked by rounded cosine distance at 1,024
+    dimensions, ties to listing_id (plan section 1, research D5). Without it they are ordered by
+    listing_id, which ``retrieve`` uses for predicate-only checks and is not a ranking.
+    """
     clauses: list[str] = []
     params: list[Any] = []
     if filters.listing_type is not None:
@@ -80,9 +93,12 @@ def build_sql(filters: Filters) -> tuple[str, list[Any]]:
     sql = "SELECT listing_id FROM listings"
     if clauses:
         sql += " WHERE " + " AND ".join(clauses)
-    # Ranking by listing_id is the plan's placeholder until the embedding model exists (plan
-    # section 1). It is not a tested ranking.
-    sql += " ORDER BY listing_id"
+    if rank_vector is None:
+        sql += " ORDER BY listing_id"
+    else:
+        # Available listings rank before sold and let ones, then by similarity (plan section 1).
+        sql += f" ORDER BY stale, {distance_sql(FULL_DIM)}, listing_id"
+        params.append(query_param(rank_vector, FULL_DIM))
     return sql, params
 
 
@@ -132,13 +148,40 @@ def matches(filters: Filters, row: dict[str, Any]) -> bool:
 def retrieve(conn: psycopg.Connection, question: str, buildings: Sequence[str]) -> ParsedResult:
     """Parse the question and return every passing listing ID in order.
 
-    With no predicate, return no IDs and set ``fallback``. The vector fallback arrives later, and
-    the evaluation counts how often this happens. The caller cuts the list to k.
+    With no predicate, return no IDs and set ``fallback``; ``retrieve_ranked`` runs the vector
+    fallback. This form orders by listing_id and serves predicate-only checks.
     """
     filters = parse(question, buildings)
     if not filters.has_predicates:
         return ParsedResult((), filters, fallback=True)
     sql, params = build_sql(filters)
+    rows = conn.execute(sql, params).fetchall()
+    return ParsedResult(tuple(str(row[0]) for row in rows), filters, fallback=False)
+
+
+def retrieve_ranked(
+    conn: psycopg.Connection,
+    question: str,
+    buildings: Sequence[str],
+    query_vector: Sequence[float],
+) -> ParsedResult:
+    """Parse the question and return every passing listing ID, ranked by vector similarity.
+
+    Availability is a ranking tier here, not a filter: every listing that meets the other
+    predicates is returned, available ones first, so a sold or let match can still be named when
+    no available one exists ("Is it still available?"). With at least k available matches the
+    top k is the same as with the filter. The answer step never cites a sold or let listing.
+
+    With no predicate, return the vector retriever's ranking of every listing at 1,024
+    dimensions and set ``fallback`` (plan section 1). Raises MissingVectorsError if any listing
+    has no vector. The caller cuts the list to k.
+    """
+    filters = parse(question, buildings)
+    if not filters.has_predicates:
+        ranked = vector.search(conn, query_vector, k=ALL_LISTINGS, dim=FULL_DIM)
+        return ParsedResult(tuple(listing_id for listing_id, _ in ranked), filters, fallback=True)
+    vector.require_vectors(conn, FULL_DIM)
+    sql, params = build_sql(replace(filters, wants_available=False), rank_vector=query_vector)
     rows = conn.execute(sql, params).fetchall()
     return ParsedResult(tuple(str(row[0]) for row in rows), filters, fallback=False)
 

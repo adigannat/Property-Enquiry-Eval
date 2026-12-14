@@ -1,9 +1,12 @@
-"""Load the invented listings into PostgreSQL.
+"""Load the invented listings, and their cached vectors, into PostgreSQL.
 
 Run from the repository root as ``python -m src.db.load`` with DATABASE_URL set. The database
-password is read from the environment only and is never printed.
+password is read from the environment only and is never printed. Vectors come from the committed
+cache, ``eval/cache/vectors.jsonl``; ``python -m eval.tei_gate`` builds it once the serving
+checks pass.
 """
 
+import argparse
 import datetime
 import os
 import sys
@@ -12,6 +15,8 @@ from typing import Any
 
 import psycopg
 
+from src.documents import listing_text
+from src.embeddings import SHORT_DIM, VectorCache, pgvector_literal, shorten
 from src.listings import read_listings
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
@@ -77,8 +82,39 @@ def load_listings(conn: psycopg.Connection, rows: list[dict[str, Any]]) -> int:
     return len(rows)
 
 
+def load_vectors(conn: psycopg.Connection, rows: list[dict[str, Any]], cache: VectorCache) -> int:
+    """Set both vector columns of every listing from the cache, in one transaction.
+
+    Raises EmbeddingError if any listing's text has no cached vector: a partly embedded table
+    would make vector search silently skip listings.
+    """
+    params = []
+    for row in rows:
+        vector = cache.get(listing_text(row))
+        params.append(
+            (
+                pgvector_literal(vector),
+                pgvector_literal(shorten(vector, SHORT_DIM)),
+                row["listing_id"],
+            )
+        )
+    with conn.transaction(), conn.cursor() as cursor:
+        cursor.executemany(
+            "UPDATE listings SET embedding = %s::vector, embedding_256 = %s::vector "
+            "WHERE listing_id = %s",
+            params,
+        )
+    return len(params)
+
+
 def main(argv: list[str] | None = None) -> int:
-    """Load the committed listings into the database named by DATABASE_URL and print the counts."""
+    """Load the committed listings and their cached vectors into the database named by
+    DATABASE_URL, and print the counts. ``--no-vectors`` loads the listings only."""
+    cli = argparse.ArgumentParser(description="Load the invented listings into PostgreSQL.")
+    cli.add_argument(
+        "--no-vectors", action="store_true", help="load listings without their cached vectors"
+    )
+    args = cli.parse_args(argv)
     url = os.environ.get("DATABASE_URL")
     if not url:
         print(
@@ -87,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
     rows = read_listings()
+    cache = None if args.no_vectors else VectorCache()
     try:
         conn = psycopg.connect(url)
     except psycopg.Error:
@@ -94,10 +131,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     with conn:
         load_listings(conn, rows)
-        total, stale = conn.execute(
-            "SELECT count(*), count(*) FILTER (WHERE stale) FROM listings"
+        if cache is not None:
+            load_vectors(conn, rows, cache)
+        total, stale, embedded = conn.execute(
+            "SELECT count(*), count(*) FILTER (WHERE stale), count(embedding) FROM listings"
         ).fetchone()
-    print(f"loaded {total} rows ({stale} stale)")
+    print(f"loaded {total} rows ({stale} stale, {embedded} with vectors)")
     return 0
 
 

@@ -1,0 +1,114 @@
+{
+  "checks": {
+    "1_no_mkl_error": {
+      "mkl_error_lines": 0,
+      "passed": true
+    },
+    "2_card_matrix": {
+      "expected": [
+        [
+          0.7646,
+          0.1414
+        ],
+        [
+          0.1355,
+          0.6
+        ]
+      ],
+      "measured": [
+        [
+          0.764558,
+          0.141426
+        ],
+        [
+          0.135498,
+          0.599956
+        ]
+      ],
+      "passed": true,
+      "tolerance": 0.005
+    },
+    "3_repeat_identical": {
+      "passed": true,
+      "texts": 14
+    },
+    "4_finite_unit_norm": {
+      "passed": true,
+      "vectors": 328
+    },
+    "5_title_top1": {
+      "passed": false,
+      "queries": [
+        {
+          "listing_id": "L-0005",
+          "query": "Three-bedroom townhouse in Maelford Enclave Cluster, Khalifa City, for rent",
+          "top1_1024": "L-0099",
+          "top1_256": "L-0099"
+        },
+        {
+          "listing_id": "L-0008",
+          "query": "Three-bedroom villa in Harlowen Enclave Cluster, Jumeirah Golf Estates, for sale",
+          "top1_1024": "L-0008",
+          "top1_256": "L-0008"
+        },
+        {
+          "listing_id": "L-0009",
+          "query": "Four-bedroom villa in Caldora Fields Cluster, Town Square, for rent",
+          "top1_1024": "L-0009",
+          "top1_256": "L-0009"
+        },
+        {
+          "listing_id": "L-0015",
+          "query": "Six-bedroom villa in Fennwick Grove Cluster, Town Square, for sale",
+          "top1_1024": "L-0156",
+          "top1_256": "L-0156"
+        },
+        {
+          "listing_id": "L-0017",
+          "query": "One-bedroom apartment in Tirnova Quarter, Downtown Dubai, for sale",
+          "top1_1024": "L-0203",
+          "top1_256": "L-0203"
+        },
+        {
+          "listing_id": "L-0023",
+          "query": "One-bedroom apartment in Quillan Quarter, Jumeirah Lake Towers, for rent",
+          "top1_1024": "L-0023",
+          "top1_256": "L-0023"
+        },
+        {
+          "listing_id": "L-0024",
+          "query": "Studio in Jorvane Lofts, Jumeirah Lake Towers, for sale",
+          "top1_1024": "L-0101",
+          "top1_256": "L-0024"
+        },
+        {
+          "listing_id": "L-0025",
+          "query": "Three-bedroom townhouse in Kelmora Grove Cluster, Mirdif, for sale",
+          "top1_1024": "L-0025",
+          "top1_256": "L-0025"
+        },
+        {
+          "listing_id": "L-0026",
+          "query": "Four-bedroom townhouse in Harlowen Enclave Cluster, Jumeirah Golf Estates, for sale",
+          "top1_1024": "L-0026",
+          "top1_256": "L-0026"
+        },
+        {
+          "listing_id": "L-0027",
+          "query": "Three-bedroom townhouse in Garroway Fields Cluster, Dubai Hills Estate, for sale",
+          "top1_1024": "L-0239",
+          "top1_256": "L-0239"
+        }
+      ]
+    }
+  },
+  "image": "ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1@sha256:65757d88b73e0a897d63716e4069116e90789b3dd7524dab420133f175e3718f",
+  "model_id": "Qwen/Qwen3-Embedding-0.6B",
+  "notice": "TEI gate for the pinned embedding model; research D21.",
+  "passed": false,
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "served": {
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "model_sha": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+  }
+}

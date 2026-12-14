@@ -22,10 +22,13 @@ Precedence: the owner's current instruction, then this guide, then skills and ot
 - Build and fix requests: implement and verify without asking first. Continue through the
   requested outcome, fix failures the change caused and rerun the affected checks. Stop for a
   concrete blocker or an authorisation boundary. Report unrelated failures separately.
-- Before starting, run `git fetch` and compare `main` with `origin/main`. If the change already
-  exists remotely or would overlap remote edits, report that instead of repeating it.
+- Before starting, run `git fetch` and compare `dev` and `main` with their remote branches,
+  where those exist. If the change already exists remotely or would overlap remote edits, report
+  that instead of repeating it.
 - Preserve dirty worktrees and unrelated edits. Never reset or broadly clean the tree.
-- Work on `main`, the only branch, unless the owner asks for another.
+- Work on `dev`. Local branches `main`, `staging` and `dev` were created at commit `a4bdbb4` on
+  13 December 2026, at the owner's request. Changes move from `dev` to `staging`, and then to
+  `main`, only after the checks pass. Each push, to any branch, needs the owner's authorisation.
 - Scratch logs, outputs and one-off scripts go in the ignored `.tmp/` folder. Before handoff,
   delete the scratch files the task created and keep the deliverables.
 - State material assumptions. Take reversible defaults for routine choices. Ask one focused
@@ -90,7 +93,8 @@ not failures.
   results.
 - The owner writes or checks every test question. The owner also writes the recall@k scorer or
   the no-match decision (at least one; the owner chooses) by hand, without AI help, and the
-  README says which parts were hand-written.
+  README says which parts were hand-written. The owner chose the recall@k scorer,
+  `eval/recall.py::recall_at_k` (research D33).
 - The one exception is the generated stress slice in `data/stress/`, kept separate from the
   owner's questions and labelled "generated from templates": the owner checks its templates and
   query alias list, not each row.
@@ -107,7 +111,10 @@ inherit no authorisation.
 
 ## Verification
 
-`pytest` and `ruff` exist. The evaluation command and the API health check are to be created:
+`pytest` and `ruff` exist. The evaluation command, `python -m eval.run`, is in progress in
+`eval/run.py`. It cannot score until the owner's scorer `eval/recall.py` and the question set
+exist. The API health check needs the API Compose service, which waits for approval of its base
+image. The checks are:
 
 - `pytest`: unit tests for the retrievers, the scorer and the no-match decision.
 - `ruff check` and `ruff format --check`: lint and format.
@@ -135,11 +142,12 @@ Canonical copies live outside this repository; `.claude/skills/` holds pointers 
 | --- | --- | --- |
 | `data/listings/` | Generated invented listings, with stale flags | in place |
 | `data/stress/` | Generated stress slice, its templates and query aliases | in place |
-| `data/questions/` | Hand-written test questions and their expected listing IDs | planned |
-| `src/` | Keyword and vector retrievers, answer and no-match logic, FastAPI app | in progress |
-| `eval/` | Scorer, evaluation runner and committed run outputs | planned |
+| `data/questions/` | Hand-written test questions and their expected listing IDs | planned (the owner writes it on 14 December) |
+| `src/` | Keyword and vector retrievers, answer and no-match logic, FastAPI app | in progress: retrievers, search layer, answer step, API, demo |
+| `eval/` | Scorer, evaluation runner and committed run outputs | in progress: statistics, metrics, TEI gate, vector cache, question validator, runner with the stress slice, LIMIT-small check; the owner's scorer `eval/recall.py` pending |
 | `docs/` | Plan, research and decision records; ADR `0001` is the charter; `ROADMAP.md` tracks progress, updated in the same commit as the work | in place |
-| `docker-compose.yml` | One-command local stack | database service only |
+| `docker-compose.yml` | One-command local stack | database and TEI services; API service pending approval |
+| `docs/demo/` | Demo answers, illustration only, never scored | in place |
 
 ## Phases
 

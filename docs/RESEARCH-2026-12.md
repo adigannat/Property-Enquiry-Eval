@@ -1,7 +1,7 @@
 # Research for the minimum version (December 2026)
 
-**Status:** runs A, B, C and D of the research, plus the parent's decision log (section 5). Not a decision record on its own; section 5 holds the decisions. Runs A and B were written by research subagents (Haiku 5.5, `xhigh`), one after the other. Run C (10 December 2026) has four rounds, Q13 to Q21 and C13 to C20, written by research subagents (Haiku 5.5, `high` or `xhigh`) and reviewed by the parent. Run D (11 December 2026, Q22, C21 and D28) was executed directly by the parent session (a non-Claude parent per `luna-subagent/SKILL.md` line 110) after checking Hugging Face and GitHub primary APIs directly for the Qwen4 release. The parent re-checked the figures the decisions rest on, wrote the near-ceiling simulation addendum (Q13) and scored the MTEB results repository itself (Q19).
-**Date:** 9 December 2026 (planned date). Run A and run B sources were read on 10 December 2026, not 9 December; run C sources were also read on 10 December 2026; run D sources were read on 11 December 2026. Each source line gives its own read date.
+**Status:** runs A to F of the research, plus the parent's decision log (section 5). Not a decision record on its own; section 5 holds the decisions. Runs A and B were written by research subagents (Haiku 5.5, `xhigh`), one after the other. Run C (10 December 2026) has four rounds, Q13 to Q21 and C13 to C20, written by research subagents (Haiku 5.5, `high` or `xhigh`) and reviewed by the parent. Run D (11 December 2026, Q22, C21 and D28) was executed directly by the parent session (a non-Claude parent per `luna-subagent/SKILL.md` line 110) after checking Hugging Face and GitHub primary APIs directly for the Qwen4 release. Run E (13 December 2026, Q23 to Q26, C22 and D29 to D32) reviewed five X posts the owner supplied: Claude read the posts, their images and the three OpenAI guides itself, a research subagent (Haiku 5.5, `high`; Luna's usage was spent) traced the three model posts, and Claude re-checked the claims the decisions rest on. The parent re-checked the figures the decisions rest on, wrote the near-ceiling simulation addendum (Q13) and scored the MTEB results repository itself (Q19). Run F (13 December 2026, Q27 to Q31 and C23 to C25) answered the owner's request of 13 December 2026 to research the open owner decisions (recall definition, labelling protocol, typo and terse phrasings, embedding linking) and the no-match design that follows from the choice of hand-written part. Its three source reports were read on 13 December 2026; the parent checked the points named in section 2.
+**Date:** 9 December 2026 (planned date). Run A and run B sources were read on 10 December 2026, not 9 December; run C sources were also read on 10 December 2026; run D sources were read on 11 December 2026; run E sources were read on 13 December 2026; run F sources were read on 13 December 2026. Each source line gives its own read date.
 **Method:** runs A and B found sources by web search, then read them through WebFetch, which returns a summary from a small model rather than the page text. Run C read more of its sources directly: arXiv HTML pages, raw source files on GitHub, registry manifests and Hugging Face API records, read with curl or the built-in browser. Where a paper was only available as a PDF, it was fetched to a scratch folder outside the repository, converted to text with pdftotext and deleted afterwards. Each source line says how it was read: full text, raw source, abstract, summarising fetch, or a worked calculation. Claims were checked against the primary page where possible. A claim that rests on a search snippet, an aggregator or an unconfirmed summary is marked **UNVERIFIED**. In runs A and B, Smucker, Allan and Carterette (2007) and Sakai's topic-set-size work could not be read in full (ACM returned 403; a Springer login redirect blocked Sakai; the saved Smucker PDF could not be rendered). Run C read Smucker et al. (2007), Sakai and Shang (2016) and Sakai (2016, SIGIR) in full (Q13); Sakai's 2016 journal paper and Brown, Cai and DasGupta (2001) remain unread. No datasets, models or images were downloaded; registry and API reads fetched metadata, and the MTEB sweep read per-task score files (Q19). Run C also committed two simulation scripts and the MTEB sweep script under `docs/research/`, and changed the plan and `docs/README.md`. Where a statement in runs A and B differs from run C's decisions, section 5 (D15 to D27) governs; entries in sections 2 to 4 from runs A and B are kept as they were read, with a pointer where run C supersedes a method line.
 
 **How to read it:** **UNVERIFIED** marks a claim not confirmed on its primary page. Strength ratings are defined in the shared rules: **Strong** (well evidenced by primary sources and applies directly at this scale), **Moderate** (credible and partly applies, or applies with caveats), **Weak** (plausible but thinly evidenced, or does not apply at this scale). Ratings are for the argument, not for whether this project agrees with it.
@@ -30,6 +30,21 @@
 - **Q20. Natural-language search over structured listings, and BM25 in Postgres.** Is there a standard method or benchmark for text-to-filter search, or a BM25 extension in the pinned pgvector image? Plan sections 1 (parsed filters and keyword baseline), 7 (backlog) and 8 (versions).
 - **Q21. Evaluation methods as of December 2026: tests, LLM labels, abstention and citation.** Do 2025 to 2026 sources change the test, the label route, the no-match reporting or the citation check? Plan sections 3 (question set), 4 (evaluation metrics) and 6 (results table).
 - **Q22. Qwen4 release (December 2026) and applicability to embeddings, reranking, parsing, or generation.** Did Qwen4 release an embedding/reranker model or an on-device text/VLM checkpoint usable within this laptop's hardware and TEI serving limits? Plan sections 1 (architecture, model choices), 7 (backlog) and 8 (versions).
+
+Run E (13 December 2026) adds four questions from five X posts the owner supplied. A fifth question, from a post about directing a launch video with GPT-6.3 Astra in Codex, was dropped because no answer could change the plan: the minimum version uses no hosted model, `codex debug models` on this machine does not offer GPT-6.3 Astra (13 December 2026), and the subagent route is the owner's.
+
+- **Q23. Qwen4-derived models and inference-time MoE changes.** Does a fine-tune of Qwen4-35B-A3B, or a change to how many experts it activates, give the project an embedding or reranking model, or a parser or answerer that fits this laptop? Plan sections 1 (model choices) and 7 (backlog). Changes the plan if either serves embeddings or reranking, or fits 8 GB of VRAM and 23.4 GB of RAM; otherwise D28 stands.
+- **Q24. Training on quantised weights, and fine-tuning the embedding model.** Does Unsloth's GGUF training make fine-tuning feasible on this laptop, and does it change the run B verdict that fine-tuning the embedding model does not fit? Plan section 7 (backlog). Changes the backlog if it fits this laptop and can be trained without any scored question or label.
+- **Q25. Vendor evaluation guidance against the question set and the evaluation rules.** Do OpenAI's evaluation guides name a failure class that the question guidance (section 3, D12) omits and that could affect the compared retrievers differently, or a rule that conflicts with the `eval-results` skill? Plan sections 3 (question set) and 4 (evaluation). Changes the owner's question guidance, as a proposal, if so.
+- **Q26. Trace-based evaluation of agent tools.** Do the guides name checks that the full version's "30 agent tasks with expected tool calls" lacks? Plan section 7 (MCP tools and agent tasks). Changes the backlog item if so.
+
+Run F (13 December 2026) adds five questions, Q27 to Q31, from the owner's request of 13 December 2026 to research the open owner decisions and decide them in the project's interest. Each condition below is quoted from the run F research brief, where it was written before any source was read.
+
+- **Q27. Which recall@k is primary: capped or uncapped.** Plan section 4 (recall@k). "The project's current recommendation (capped primary, uncapped secondary) CHANGES to uncapped primary if (a) the tools a reviewer would recognise today (MTEB leaderboard code, ir_measures, ranx, TREC 2024/2025 tracks) report uncapped recall@k as their standard recall AND (b) a source argues that capped recall misleads at small k. It HOLDS if the standard tools split, or if product or e-commerce search evaluation treats the displayed result depth as the natural cap."
+- **Q28. Deciding "no match" without a fitted threshold.** Plan sections 1 (answer step) and 4 (no-match accuracy), and the hand-written part. "ADOPT a parameter-free predicate-verification rule (answer only with retrieved listings that satisfy every parsed predicate and are available; answer 'no match' when none does; with no parsed predicate, answer with the top available listings) if (a) sources show score-threshold abstention needs calibration data drawn from the same distribution as the test, which this project cannot have without leakage, and (b) structured or faceted search practice decides an empty result by filter satisfaction rather than by a relevance-score cut-off. CHANGE to a score threshold if a source gives a defensible label-free way to set an abstention threshold for a dense or BM25 retriever."
+- **Q29. The labelling protocol: re-label gap, pooling and model-drafted labels.** Plan section 3 (label protocol). (a) "SHORTEN the blind re-label gap from 'at least a day' to 'the next morning, at least 12 hours later' if sources show self-agreement is not materially inflated at gaps of hours to one day compared with longer gaps, or if no source gives an interval rule at all. KEEP 'at least a day' if a source shows short gaps inflate self-agreement through memory." (b) "ADD pooled candidates to the label route (top-k from all four configurations, merged, shuffled, system names hidden, judged by reading; the owner also searches by reading) if depth-k pooling from all compared systems is standard practice and is shown not to favour one pooled system; RECORD the pool-bias evidence either way." (c) "KEEP 'no model-drafted labels' if sources show anchoring or over-acceptance when people review model suggestions in relevance judging; RELAX it if human-plus-LLM hybrid judging is shown to match human-only labels without anchoring."
+- **Q30. Typo and terse phrasings.** Plan sections 3 (question set) and 9 (open decisions). "Option 1 HOLDS if the effect of query variations is system-dependent (so mixing them into the primary set changes what the paired comparison measures) and a handful of rows cannot show an effect. CHANGE to option 2 if a source shows realistic query streams have a known, substantial misspelling or terse-query share that a primary test set is expected to mirror (report the share and its denominator). CHANGE to option 3 if sources show typos have negligible effect on modern decoder-based embedders AND exact-match systems."
+- **Q31. Embedding amenity linking without labelled development data.** Plan sections 1 (parsed filters) and 7 (backlog). "D23 HOLDS unless a 2023 to 2026 source gives a calibration-free method for linking short phrases to a small closed vocabulary with embeddings (for example top-1 with a margin, or a model-independent threshold) that is validated on short-phrase closed-set linking."
 
 ## 2. Evidence
 
@@ -381,7 +396,7 @@ MKL and AMD. The v1.10.1 Dockerfile builds the runtime with the `mkl` feature. I
 
 ONNX fallback. TEI's backend order tries ORT first when it is compiled in, then Candle, then Python. The official repo has no ONNX file, so the image uses Candle (issue #728, comment 4). The ORT backend takes only float32 weights. Its maximum batch size is 8 (source, summarising fetch). The candidate is `onnx-community/Qwen3-Embedding-0.6B-ONNX`. Its fp32 files are `onnx/model.onnx` at 307,161,415 bytes and `onnx/model.onnx_data` at 2,093,436,928 bytes, which total 2,400,598,343 bytes, or 2.40 GB (parent confirmed the sizes). The repo states no licence. Issue #714 (TEI 1.8.1, September 2025) failed in ORT on external tensor offsets for a Qwen3 ONNX file, with no visible fix. Issue #1011 (30 November 2026, open) reports that INT8 ONNX weights need renaming and run 2.5 times slower than FP32 on CPU (round 4a, summarising fetch). That is the ONNX backend, not the Candle path the plan uses. ORT's output was never compared with the reference.
 
-Determinism controls. The router flag `--max-batch-requests` has an environment variable `MAX_BATCH_REQUESTS`. The queue (`core/src/queue.rs`) holds one encoded input per entry, and a batch stops when it reaches that cap (router and queue source at v1.10.1, parent confirmed). With `MAX_BATCH_REQUESTS=1`, each batch holds one input, so padding cannot differ between batches. This control is read from source and not yet tested on CPU. One edge case appears in `next_batch`: an entry longer than `max_batch_tokens` (default 16384) returns nothing, and no validation for it was found in that file. The listings are far shorter than that, so the case matters only for long inputs.
+Determinism controls. The router flag `--max-batch-requests` has an environment variable `MAX_BATCH_REQUESTS`. The queue (`core/src/queue.rs`) holds one encoded input per entry, and a batch stops when it reaches that cap (router and queue source at v1.10.1, parent confirmed). With `MAX_BATCH_REQUESTS=1`, each batch holds one input, so padding cannot differ between batches. This control is read from source and not yet tested on CPU. Corrected by the run F addendum below: on the CPU backend TEI overrides the setting with a batch size of 4, so one input per batch rests on the client sending requests one at a time. One edge case appears in `next_batch`: an entry longer than `max_batch_tokens` (default 16384) returns nothing, and no validation for it was found in that file. The listings are far shorter than that, so the case matters only for long inputs.
 
 Fallbacks. D21's first fallback is `MKL_ENABLE_INSTRUCTIONS=AVX2`. It needs no download and is untested. The other fallbacks each need the owner's approval, with the name, source and size stated: the GPU image (about 3.15 GB), a source-built image without MKL (a heavy Docker build with no published image), or the ONNX export (2.40 GB, no licence). Each is a different route with its own test.
 
@@ -407,6 +422,8 @@ Sources:
 - `onnx-community/Qwen3-Embedding-0.6B-ONNX`, Hugging Face API tree and model metadata, https://huggingface.co/api/models/onnx-community/Qwen3-Embedding-0.6B-ONNX . Summarising fetch; sizes confirmed by the parent. Read 10 Dec 2026.
 - PyPI JSON for FastAPI, pydantic, pydantic-core, uvicorn, pgvector, httpx, psycopg-binary, starlette, anyio and others, for example https://pypi.org/pypi/fastapi/0.166.0/json . Summarising fetch; the psycopg-binary wheel was confirmed by the parent. Read 10 Dec 2026.
 - AMD Ryzen 7 5800H CPU flags on this machine, read with numpy on the system Python. Direct check by the parent, 10 Dec 2026.
+
+Run F addendum (13 December 2026, measured on this machine, not a source): the TEI log at v1.10.1 printed `forcing max_batch_requests=4` because the Candle CPU backend reports a maximum batch size of 4, and `router/src/lib.rs` (tag v1.10.1, read raw by the parent) replaces the configured value with the backend's. `MAX_BATCH_REQUESTS=1` is therefore not what keeps one input per batch; the client's sequential requests are. Warm-up at the default `max_batch_tokens` of 16,384 was killed for memory (exit 137, OOMKilled) in the 8 GB Docker VM; `MAX_BATCH_TOKENS=2048` started in 2.7 to 3.1 GiB.
 
 Bearing on the plan: feeds D21 (image pins by digest, `MAX_BATCH_REQUESTS=1` with one text per request, the model-card matrix check, and the gate checks) and D5 (the vector cache, which batching would otherwise make depend on how the loader batched listings). The Python 3.15 package list stands; no decision number depends on it. D21's first fallback is `MKL_ENABLE_INSTRUCTIONS=AVX2`, which is untested on this CPU.
 
@@ -633,6 +650,301 @@ Sources:
 
 Bearing on the plan: feeds D28. `Qwen/Qwen3-Embedding-0.6B` holds as the minimum version's embedding model. `Qwen4-35B-A3B` cannot be used for embeddings or local minimum-version inference on this laptop, and instead enters the full-version backlog as a hosted LLM candidate (`qwen4-35b-a3b` / `qwen4-max` via Qwen Cloud) for the LLM filter-parser and answer-generation comparisons.
 
+### Q23. Qwen4-derived models and inference-time MoE changes
+
+Pre-registered condition: see section 1. Leads: X posts by jovan_kis (11 December 2026) and lxd87257936
+(12 December 2026), read through api.fxtwitter.com on 13 December 2026, including the second post's two images.
+
+*Swift-Qwen4-35B-A3B.* A fine-tune of `Qwen/Qwen4-35B-A3B` by the Hugging Face organisation `ukisai`, Apache-2.0 on its
+card. Its two-file `Q4_K_M` GGUF totals 35,184,586,912 bytes, within 128 bytes of the base's `UD-Q4_K_M`
+(35,184,587,040 bytes, D28's 35.18 GB), and its `IQ2_XXS` is 23.40 GB, as is the base's (checked by Claude from the
+Hugging Face API; the base repository's separate 240 MB MTP draft file is not part of either quant). It is generative, with no embedding or reranking use, so D28's size and serving limits apply
+unchanged. Per the subagent's read of the card (UNVERIFIED by Claude), the card reports token reductions, not the
+post's "2.5x faster", and its architecture equals the base's (`qwen4_moe`, 256 experts, 8 active). Claude
+recounted the base model's published Terminal-Bench 2.1 per-trial file: 354 of 445 trials passed (79.55%), and 312
+of them used at most 200,000 output tokens, which matches the card's base score of 70.11%. The other 42 passes used
+more tokens than that. The Swift model's own per-trial file is not published (subagent; UNVERIFIED), so Claude could
+not check that both scores follow the same rule.
+
+*Raising the number of active experts.* The post's images cite SGLang issue 57122 and arXiv 2612.13386. The issue
+(by namastex888, 10 December 2026) was open with no comments on 13 December, and its pull request 57197 (993 added
+lines, 8 files) was open and not merged. The paper, Ebing and Glavaš, "Watch Your Norms: On Test-Time Expert
+Reduction in Multilingual MoEs" (arXiv comment: accepted to EMNLP 2026), studies reducing the experts used at test
+time in Qwen3-30B-A3B, Qwen3.5-35B-A3B and Gemma4-26B-A4B. Its Eq. 4 rescales the retained gate weights per token,
+and the paper reports that this per-token form "does not yield a performance advantage" over one global scalar. No
+experiment that raises the number of experts was found in it (subagent's read; Claude's search of the HTML found
+none). The issue's figures are single runs of a 210-item battery on one 96 GB GPU, except two stock runs (144 and
+139 of 210), with no paired test (subagent; matches the post's images). `Qwen/Qwen3-Embedding-0.6B` is dense
+(`model_type` `qwen3`, `Qwen3ForCausalLM`, no expert fields in `config.json`, checked by Claude), so the technique
+cannot apply to it.
+
+Sources:
+- `ukisai/Swift-Qwen4-35B-A3B` and `ukisai/Swift-Qwen4-35B-A3B-GGUF`, Hugging Face API (`?blobs=true`), raw
+  `README.md` and `config.json`, discussions API. https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B . Read 13 Dec
+  2026 with curl: GGUF sizes by Claude; card, config and discussions by the subagent.
+- UkisAI, `Swift-Qwen4-35B-A3B-evals`, `07-terminal-bench-2.1/base/trials_summary.jsonl` (445 rows).
+  https://github.com/UkisAI/Swift-Qwen4-35B-A3B-evals . Read 13 Dec 2026: raw file, recounted by Claude.
+- Ebing, B., Glavaš, G. (2026), "Watch Your Norms: On Test-Time Expert Reduction in Multilingual MoEs", arXiv
+  2612.13386, submitted 8 Dec 2026. https://arxiv.org/abs/2612.13386 . Read 13 Dec 2026: abstract page and HTML
+  text with curl; Eq. 4 and the tables by the subagent; the quoted sentence and the comment field by Claude. The
+  EMNLP listing in the ACL Anthology was not checked.
+- SGLang issue 57122 and pull request 57197, GitHub API. https://github.com/sgl-project/sglang/issues/57122 . Read
+  13 Dec 2026 with curl: status, author and counts by Claude; the issue's table by the subagent.
+- `Qwen/Qwen3-Embedding-0.6B` raw `config.json`. Read 13 Dec 2026 with curl by Claude.
+
+Bearing on the plan: feeds D29. D28 stands: nothing here gives an embedding or reranking model or fits this laptop.
+
+### Q24. Training on quantised weights, and fine-tuning the embedding model
+
+Pre-registered condition: see section 1. Lead: X post by UnslothAI (11 December 2026), read through api.fxtwitter.com
+on 13 December 2026, including its image.
+
+*GGUF training.* Unsloth trains LoRA adapters on a frozen GGUF base that stays quantised (the post's image and the
+guide, per the subagent). The image says the Qwen4-35B-A3B example fits an 8 GB GPU only with at least 32 GB of RAM;
+this laptop has 23.4 GB. Per the subagent (UNVERIFIED), the guide's 5 to 6 GB VRAM figure is an estimate, and no
+measured 8 GB run was found. It trains generative models, which the minimum version does not use.
+
+*Embedding fine-tuning.* Unsloth's embedding page says it uses SentenceTransformers to support models such as
+Qwen3-Embedding, and that it trains rerankers too. Its Qwen3-Embedding-0.6B notebook trains on anchor and positive
+pairs from the `electroglyph/technical` dataset with `MultipleNegativesRankingLoss` (2 epochs, batch 256) and has no
+evaluation split (checked by Claude). Whether that recipe, at batch 256, fits this laptop's GPU is not shown, and the GPU's vendor is not
+recorded. The run B reason remains in any case: this project has no training pairs except the owner's scored questions or text generated from the same
+listings and aliases, and Archish et al. found that fine-tuning on LIMIT-like data more than halves MS MARCO
+recall@10 (Q12).
+
+Sources:
+- Unsloth, "GGUF training" guide. https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/gguf-training . Read 13
+  Dec 2026 by the subagent with curl, by term search (partial). The post's image was read by Claude.
+- Unsloth, "Embedding fine-tuning". https://unsloth.ai/docs/new/embedding-finetuning . Read 13 Dec 2026 with curl, by
+  term search (partial), by Claude.
+- Unsloth notebooks, `nb/Qwen3_Embedding_(0_6B).ipynb`, last committed 7 Oct 2026 (subagent).
+  https://github.com/unslothai/notebooks . Read 13 Dec 2026: raw notebook code cells, by Claude.
+
+Bearing on the plan: feeds D29. Fine-tuning stays out of scope, chiefly for want of clean training pairs.
+
+### Q25. Vendor evaluation guidance against the question set and the evaluation rules
+
+Pre-registered condition: see section 1. The source was an X post (akhileshutup, 12 December 2026) linking three
+OpenAI pages, read in full below.
+
+*What the guides say.* OpenAI's "Evaluation best practices" lists edge cases under "contextual complexity": typos
+and misspellings, several questions or intents in one request, and short requests with minimal context. Under
+"input variability" it lists non-English or multilingual inputs. Its anti-patterns include "biased design", meaning
+evaluation sets that do not reproduce production traffic. It recommends human expert labellers, calibrating any
+automated grader against human labels, and continuous evaluation: rerun on every change and grow the set over time.
+It also suggests using `gpt-6.3-astra` to generate evaluation examples and as an LLM judge. The guide is vendor
+guidance, not evidence of an effect.
+
+*What the question guidance already covers.* Section 3 and D12 ask the owner for numeric, negated and transliterated
+phrasings, such as "Jumeira" or "2-bed". Comparison questions already carry two targets. Nothing asks for typos or
+terse queries, and no question is in Arabic script. The listings, the parser's vocabulary and the BM25 index are
+English.
+
+*Evidence that typos matter to retrievers.* Zhuang and Zuccon (2021) report that typos in queries cause "a
+significant drop" in the effectiveness of a BERT-based dense retriever and re-ranker on MS MARCO passage ranking,
+and propose typos-aware training. The models are 2021 BERT-based ones, so the size of any effect on
+Qwen3-Embedding-0.6B is unknown. In this repository, BM25 matches whole regex tokens without stemming or fuzzy
+matching, so a misspelled term adds nothing to a listing's score. The rule parser has no fuzzy matching either: an
+unrecognised phrase after a trigger word is logged as unmapped and not used (`src/retrieval/parser.py`). Worked
+reasoning from the code, not a source: a typo can therefore hurt all three configurations, by different amounts,
+which is what would make a typo subgroup informative.
+
+*Conflicts with this project's rules.* Generating questions with a model conflicts with AGENTS.md (the owner writes
+or checks every question) and with C5 and D25. An LLM judge is not used (Q3). "Grow the set over time" conflicts
+with a frozen set only if the frozen file is edited: the `eval-results` skill allows a new set, committed with its
+own hash and a reason, beside the frozen one.
+
+Sources:
+- OpenAI, "Evaluation best practices", https://developers.openai.com/api/docs/guides/evaluation-best-practices .
+  Read 13 Dec 2026: full text of the page's markdown version (`.md`), fetched with curl.
+- Zhuang, S., Zuccon, G. (2021), "Dealing with Typos for BERT-based Passage Retrieval and Ranking", arXiv
+  2108.12139, submitted 27 Aug 2021. https://arxiv.org/abs/2108.12139 . Read 13 Dec 2026: abstract and page
+  metadata, fetched with curl. The venue and the tables were not read.
+- Lead only: X post by akhileshutup, 12 Dec 2026, read through api.fxtwitter.com on 13 Dec 2026.
+
+Bearing on the plan: feeds D30 and D31. An owner proposal for typo and terse phrasings in the question set, and a
+generated typo slice in the backlog. The owner-written questions, the frozen set and the absence of an LLM judge are
+unchanged (C5, D25, Q3).
+
+### Q26. Trace-based evaluation of agent tools
+
+Pre-registered condition: see section 1.
+
+*What the guides say.* "Evaluate agent workflows" says to record model calls, tool calls and handoffs as traces,
+and to check whether the agent called the right tool, passed the right arguments, and requested approval before
+taking an action. It says to choose representative inputs, include cases where failures were observed, check the
+final response and the important intermediate actions, and rerun the same cases before and after a change.
+"Evaluation best practices" names the same checks as tool selection and data precision (the arguments passed),
+plus handoff accuracy for several agents. It lists several tool calls leading to wrong arguments as an edge case.
+The blog post "Testing Agent Skills Systematically with Evals" treats an evaluation as a prompt, a captured run
+(trace and files), a small set of checks and a score. It recommends 10 to 20 prompts, including negative controls
+that must not trigger the behaviour, and deterministic checks on the trace events before any rubric grading. It
+also suggests checking for leftover files and recording token use.
+
+*What the backlog already says.* Plan section 7 lists MCP tools (search, check availability, draft a reply, request
+a viewing), a pending approval for every write, the target "zero unapproved writes" (a target I set), and "30 agent
+tasks with expected tool calls". It does not say that the arguments are checked, that the trace is kept with the
+run, or that some tasks must end with no write.
+
+*Fit with this project.* Checking arguments is the same measurement as the backlog's LLM-parser comparison, which
+counts wrong, dropped and invented filters. A natural negative control here is the stale-listing case: a request
+to view a sold or let listing must not create a viewing request.
+
+Sources:
+- OpenAI, "Evaluate agent workflows", https://developers.openai.com/api/docs/guides/agent-evals . Read 13 Dec 2026:
+  full text of the page's markdown version (`.md`), fetched with curl.
+- OpenAI, "Evaluation best practices" (as in Q25), sections on single-agent and multi-agent architectures.
+- OpenAI, "Testing Agent Skills Systematically with Evals", https://developers.openai.com/blog/eval-skills .
+  Read 13 Dec 2026: full text of the page's markdown version (`.md`), fetched with curl.
+
+Bearing on the plan: feeds D32. The backlog's agent tasks gain argument checks, kept traces and negative controls.
+The method could also test this repository's own skills, but those live outside the project, so that is a
+recommendation to the owner, not a plan change.
+
+### Q27. Which recall@k is primary: capped or uncapped
+
+Uncapped recall divides the relevant listings in the top k by all relevant listings, R. Capped recall divides by the smaller of R and k, so a perfect top k scores 1.0 whatever R is. Worked calculation (not a source): with R = 8 and k = 5, a perfect top 5 scores 0.625 uncapped and 1.0 capped.
+
+The standard tools report uncapped recall. Checked by the parent on 13 December 2026: ranx `ranx/metrics/recall.py` at 7363db0c returns hits over the full relevant count, and its docstring defines Recall@k = r_k / R (raw source). ir_measures `measures/r.py` at cbd73f5d defines R@k as "the fraction of relevant documents for a query that have been retrieved by rank k" (raw source). The Elasticsearch 8.17 Ranking Evaluation API defines recall as "the fraction of relevant documents in those first k results relative to all possible relevant results" (full text). MTEB `retrieval_metrics.py` at 46446fd2 passes `recall.<k>` to `pytrec_eval` in `calculate_retrieval_scores`, and its `recall_cap` divides by `min(len(query_relevant_docs), k)` (raw source).
+
+Other figures: subagent read, not re-checked by the parent. `recall_cap` has no caller in the seven MTEB files read; a repo-wide search was blocked (HTTP 401). In a sample of 51 of 510 retrieval task files (every tenth, 10%), `main_score` is `ndcg_at_10` in 42, and no sampled file uses `recall_cap`, `R_cap` or `cv_recall`. The TREC 2025 Product Search overview (arXiv 2608.17138v1) defines Essential Product Recall@K over all essential products, at cutoffs 10 and 100 only. The TREC RAG 2025 overview (arXiv 2603.09891v1) reports k = 100 only, and its formula was not extracted. No source read argues that capped recall misleads at small k. BEIR Appendix G argues the opposite: uncapped recall can be counterintuitive when R exceeds k.
+
+Condition: not met on the CHANGE clause. Part (a) is met, because the standard tools report uncapped recall; part (b) is not met. The HOLDS clause is not met as stated: the TREC 2025 Product track uses an uncapped denominator, and TREC 2024 Product is unread. The rules do not cover "(a) met, (b) not met", so the parent must decide how to treat it.
+
+Strongest objection, capped primary: at k = 5 a system returning 5 relevant of 40 scores 1.0, the same as one that finds all 5 of 5, and a reviewer will call it non-standard. Strongest objection, uncapped primary: a good answer scores 0.625 when 8 listings match, so the metric depends on depth. Which objection bites depends on whether the owner's relevant set is every matching listing or a sample.
+
+Gaps: MTEB repo-wide caller search (HTTP 401); TREC 2024 Product recall definition; TREC RAG 2025 recall formula; Mult-VAE Recall@R denominator (Liang et al., arXiv 1802.05814, abstract only).
+
+Sources:
+- embeddings-benchmark/mteb, `mteb/_evaluators/retrieval_metrics.py` at 46446fd2c0059e4e60f9e86b8b065f3445416677 (lines 67 to 90, 606 to 656), with `mteb/abstasks/abstask.py` (lines 713 and 714) and `mteb/leaderboard/app.py` (lines 141 and 161). Raw source; the `calculate_retrieval_scores` and `recall_cap` lines checked by the parent; the rest by subagent grep excerpt. Read 13 Dec 2026.
+- ranx, `ranx/metrics/recall.py` at 7363db0c35e92e90d6fa6fe73907b760678f765e. https://github.com/AmenRa/ranx/blob/7363db0c35e92e90d6fa6fe73907b760678f765e/ranx/metrics/recall.py . Raw source, checked by the parent, 13 Dec 2026.
+- ir_measures, `measures/r.py`, `measures/__init__.py` and `measures/set_measures.py` at cbd73f5dd8013f30deb41581e2c66596cd0db84f. https://github.com/terrierteam/ir_measures . Raw source; `r.py` checked by the parent, 13 Dec 2026.
+- Elasticsearch 8.17 Ranking Evaluation API, Recall at K. https://www.elastic.co/guide/en/elasticsearch/reference/8.17/search-rank-eval.html . Full text, checked by the parent, 13 Dec 2026.
+- TREC 2025 Product Search and Recommendation overview, arXiv 2608.17138v1. https://arxiv.org/html/2608.17138v1 . Grep excerpts, 13 Dec 2026.
+- TREC RAG 2025 overview, arXiv 2603.09891v1. https://arxiv.org/html/2603.09891v1 . Grep excerpts, 13 Dec 2026.
+- Liang et al., arXiv 1802.05814 (Mult-VAE). https://arxiv.org/abs/1802.05814 . Abstract page only, 13 Dec 2026.
+
+Bearing on the plan: Feeds D34 (run F decisions).
+
+### Q28. Deciding "no match" without a fitted threshold
+
+No source read gives a verified label-free abstention threshold for a dense or BM25 retriever. The closest sources calibrate on labelled data or assume exchangeability.
+
+arXiv 2402.12997, on reranker abstention (grep excerpts), says "we have access to a labeled reference dataset S". Its calibration check reports mAP on that set at a target abstention rate of 50%, and its Section 5.3 calls choosing the threshold "a major challenge". C-RAG, arXiv 2402.03181v4 (grep excerpts), gives a high-confidence risk guarantee "assuming data exchangeability"; a search snippet says the guarantee can break under shift (UNVERIFIED). Section 5.5 of 2402.12997 was not read.
+
+MTEB's confidence scores (`retrieval_metrics.py` line 272) use no labels, but they are scored against labelled metrics (lines 656 to 684) and set no threshold. Surprise (arXiv 2010.09797; abstract via curl) is a Generalized Pareto truncation method for dense retrieval; its body was not readable, so whether it is label-free and whether it can return an empty list are UNVERIFIED. arXiv 2404.18185 (grep excerpts) calls a Surprise-style truncation threshold "not a tunable hyperparameter" and says supervised truncation generally beats a fixed cut-off, with no counts.
+
+Elasticsearch is the only vendor read on filtering (grep excerpts): filter clauses "are executed in filter context meaning that scoring is ignored", and the bool query returns "only documents that match all the specified queries". Algolia, OpenSearch, Typesense and Vespa were not read. Score comparability across queries is unsourced (UNVERIFIED).
+
+Failure modes are reasoning, not sourced: a retrieval or parser miss becomes a false no-match; an unparsed requirement that is dropped gives a false match; a question with no parsed predicate can never produce no-match; a parser shared across arms confounds the retriever comparison.
+
+Condition: ADOPT clauses met for (a), because C-RAG assumes exchangeability and arXiv 2402.12997 calibrates on a labelled, in-domain reference set; met for (b) for one vendor only (Elasticsearch), so thin. CHANGE clause not determinable: no source read gives a verified label-free threshold for a dense or BM25 retriever.
+
+Strongest objection, predicate verification: the parser becomes the ceiling. A satisfied set has no order, so recall@5 depends on a tie-break the rule does not specify, and the owner's hand-written questions are the only labelled set, so a false no-match rate on them is measured on the data the rule was built against. Strongest objection, score threshold: calibration needs a labelled in-domain set, and the owner's questions would serve as both calibration and test. A score cannot see a price cap or furnishing, so a high-scoring listing that breaks a predicate is still returned.
+
+Other figures: subagent read, not re-checked by the parent.
+
+Gaps: arXiv 2402.12997 Section 5.5 and whether its reference-free rule needs labels; Algolia, OpenSearch, Typesense and Vespa; the Surprise body; constraint-verification sources (AWARE-US, arXiv 2601.02643, and ShoppingComp, arXiv 2511.22978) are snippets only, with figures UNVERIFIED.
+
+Sources:
+- arXiv 2402.12997, "Towards Trustworthy Reranking: A Simple yet Effective Abstention Mechanism". https://arxiv.org/html/2402.12997v1 . Grep excerpts, Sections 3 and 5.3 to 5.4, 13 Dec 2026.
+- arXiv 2402.03181v4, C-RAG. https://arxiv.org/html/2402.03181v4 . Grep excerpts, 13 Dec 2026.
+- arXiv 2404.18185v1, Ranked List Truncation for LLM-based Re-Ranking. https://arxiv.org/html/2404.18185v1 . Grep excerpts, 13 Dec 2026.
+- arXiv 2010.09797, Surprise: Result List Truncation via Extreme Value Theory. https://arxiv.org/abs/2010.09797 . Abstract only, read via curl, 13 Dec 2026.
+- Elasticsearch, bool query, Search API, kNN search and BM25 similarity settings (current reference pages). Grep excerpts, 13 Dec 2026; the similarity page gives no comparability statement.
+- Typesense, vector search. https://typesense.org/docs/latest/api/vector-search.html . Embedded example only, 13 Dec 2026.
+
+Bearing on the plan: Feeds D33 and D35 (run F decisions).
+
+### Q29. The labelling protocol: re-label gap, pooling and model-drafted labels
+
+*(a) Blind re-label gap.* Checked by the parent (Abercrombie et al., arXiv 2301.10684v2, HTML full text): 15 of 56 papers give too little information to determine the re-annotation interval; reported intervals range from a few minutes to a year. Li et al. (2010) found consistency degraded over one week, two weeks and one month. Kiritchenko and Mohammad (2017), at intervals from minutes to a few days, found inconsistency increased with the interval. The paper warns against labelling "from memory". Both 2010 and 2017 are cited via this review and not read; the subagent could not match the Kiritchenko citation to a 2017 interval study.
+
+Other figures: subagent read, not re-checked by the parent. The review gives no interval rule. The subagent found no relevance-judging or NLP study at gaps of hours to one day. Abercrombie, Hovy and Prabhakaran (2023, LAW-XVII) was read from its metadata; the "2 to 8 weeks" in a snippet is UNVERIFIED.
+
+Condition: met on the sources read, for SHORTEN, on the "no source gives an interval rule" limb only; the self-agreement limb has no supporting source. KEEP trigger (a source shows short-gap memory inflation) not met. The memory warning argues against a 12-hour gap as much as a day, so the defensible route is to record the actual gap per label and report self-agreement by gap.
+
+*(b) Pooling.* Depth-k pooling is standard for TREC-style collections, per secondary sources (UNVERIFIED on the TREC primary). Zobel (1998) found pooling bias in TREC 3 to 5 that did not significantly change system rankings. Buckley et al. (2007) found that TREC 2005 pools favour relevant documents containing topic-title words. A search summary (UNVERIFIED) says manual runs contributed most unique relevant documents at TREC-8. Lipani et al. (2016), on pool bias against unpooled systems, was not read (search only). Worked calculation (not a source): exhaustive judging of 320 listings is 19,200 judgments for 60 questions and 25,600 for 80; pooling four systems at depth 10 gives at most 40 per question, or 2,400 to 3,200 across 60 to 80 questions.
+
+Condition: not met. Limb 1 rests on secondary sources and Zobel; limb 2 (no pooled system favoured) is not shown, and the one relevant finding points the other way. Objection: at 320 listings exhaustive judging is feasible, and pooling mainly saves cost, which the sources read do not settle.
+
+*(c) Model-drafted labels.* Buçinca, Malaya and Gajos (2021, abstract) report that AI decision-support users "often overrely on the AI, accepting its suggestions even when they are wrong", and that cognitive forcing "significantly reduced overreliance" (199 participants). It is a decision task, so the evidence is transferred. Faggioli et al. (2023) state the risk of "an overreliance of human assessors" but report no assessor experiment. Takehi et al. (2025) do not say whether assessors see the LLM label. Chen et al. (2024) show threshold priming in LLM judges only: for GPT-3.5 and GPT-4 at PL=4 and EL=4, the low-threshold batch scored higher on 8 and 9 of 10 topics (p < 0.05).
+
+Condition: KEEP met for cross-domain evidence only (Buçinca); relevance-specific evidence not found. RELAX not met. Objection: the owner's hand labelling already removes the anchoring channel. The rule should say which is forbidden: reading an LLM-suggested candidate list, or using its label.
+
+*Order effects and blinding.* Scholer et al. (2013, SIGIR; authors from a snippet, UNVERIFIED) report that early exposure to documents of different relevance shifts later judgments. Their primary text was unreadable (RMIT 403; webis 404). Eickhoff (2018) was not read (ACM 403). Chen et al. (2024) covers LLM judges only. Condition: not determinable for human assessors. Blinding assessors to the retrieving system: no source read.
+
+Gaps: Scholer et al. (2013), Eickhoff (2018) and Lipani et al. (2016) unread; TREC pooling primary unreadable as text; relevance-specific anchoring, hybrid human-plus-LLM labels and blinding: none found.
+
+Sources:
+- Abercrombie, G., Dinkar, T., Cercas Curry, A., Rieser, V., Hovy, D., "Consistency is Key", arXiv 2301.10684 (v2 October 2025). https://arxiv.org/html/2301.10684v2 . HTML full text, checked by the parent on 13 Dec 2026; the subagent read Sections 2 and 3 by summarising fetch.
+- Abercrombie, G., Hovy, D., Prabhakaran, V., LAW-XVII (2023), pp. 96 to 103. https://aclanthology.org/2023.law-1.10 . Metadata page only, 13 Dec 2026.
+- Kutlu, M., Elsayed, T., Lease, M., arXiv 1701.07810 (2017). https://arxiv.org/abs/1701.07810 . Abstract, summarising fetch, 13 Dec 2026.
+- Buçinca, Z., Malaya, M. B., Gajos, K. Z., arXiv 2102.09692 (2021). https://arxiv.org/abs/2102.09692 . Abstract, summarising fetch, 13 Dec 2026.
+- Faggioli, G., et al., ICTIR 2023, arXiv 2304.09161. https://arxiv.org/html/2304.09161 . First 100,000 of 104,148 characters, summarising fetch, 13 Dec 2026.
+- Takehi, R., et al., SIGIR 2025, arXiv 2411.06877v4. https://arxiv.org/html/2411.06877v4 . Summarising fetch, 13 Dec 2026.
+- Chen et al., arXiv 2409.16022v2 (2024). https://arxiv.org/html/2409.16022v2 . Summarising fetch, 13 Dec 2026.
+- Zobel (1998) and Buckley et al. (2007): read earlier by the project, not re-read on 13 December 2026. Lipani et al. (2016), Scholer et al. (2013) and Eickhoff (2018): search metadata only.
+
+Bearing on the plan: Feeds D37 (run F decisions).
+
+### Q30. Typo and terse phrasings
+
+Dense and lexical retrieval both lose under typos. Sidiropoulos and Kanoulas (2022, arXiv 2205.02303; summarising fetch of full text) mistype each word with probability 0.2. MRR@10 on MS MARCO dev (6,980 queries) falls from 28.11 to 15.11, and AR@5 on Natural Questions test (3,610 queries) from 67.31 to 49.52.
+
+Zhuang and Zuccon (2022, arXiv 2204.00716; summarising fetch) use one synthetic typo per query. On MS MARCO dev, MRR@10 falls for BM25 from 0.187 to 0.095 (-49%, worked), for StandardBERT-DR from 0.325 to 0.136, and for CharacterBERT-DR from 0.327 to 0.159. On the 60 real-typo queries (DL-typo), nDCG@10 falls for BM25 from 0.527 to 0.212 (-60%, worked); across five systems the drops are 44 to 61%, and the dense models fall as much as BM25. With 60 queries, small system differences need a paired test.
+
+Penha, Câmara and Hauff (ECIR 2022, arXiv 2111.13057; summarising fetch including Table 5) generate 2,040 valid variations: 334 on TREC-DL-2019 over 43 base queries and 1,706 on ANTIQUE over 200. Average nDCG@10 drops are 20.62% and 19.21%. Variations are significant in 49 of 70 (DL-2019) and 54 of 70 (ANTIQUE) method-by-variation cells (70% and 77%, worked). Drops differ by system: on DL-2019, BM25 loses 43 to 52% and monoT5 29 to 43% (worked from Table 5). The closest analogue to terse phrasing, stopword removal, moves BM25 by -0.4% (DL-2019) and -0.7% (ANTIQUE), neither significant; it is a proxy only. One checked ordering change (on ANTIQUE, KNRM ranks above BM25 under one variation) is not tested.
+
+Moffat, Scholer, Thomas and Bailey (CIKM 2015; raw text) study pooling, not ordering: on TREC 2003 Robust (1,680 system-pair and 2,649 user-pair RBO scores) and TREC 2004 Terabyte (1,400 and 2,222), overlap is lower between user-variation runs than system-variation runs (one-sided Mann-Whitney, p < 0.001).
+
+A 2026 preprint (arXiv 2604.16576; summarising fetch of 100,000 of 206,427 characters; peer review not verified) gives misspelling drops on MS MARCO dev of 6 to 12% for Qwen3-Embedding, Linq and GTE, against about 42% for Contriever. Its main pool includes only Qwen3-Embedding-8B, so the 6 to 12% most likely refers to 8B; the project uses 0.6B.
+
+Prevalence. Cucerzan and Brill (2004, raw text) say "Roughly 10-15% of the queries sent to search engines contain errors", citing no measurement; their own sample has 180 misspelled of 1,044 queries (17.2%, worked), from a 2004 web log. Hanneman et al. (ACL 2024, raw text) say "98% of the data concerns rightly spelled queries" (e-commerce store logs; record count not stated). No terse-query share with a denominator was found.
+
+Condition: limb A met (the variation effect differs by system); whether it changes ordering is not determinable (one swap; Zuccon et al. 2016 not obtained). Limb B met by worked calculation: with an assumed SD of 0.3 for paired differences (an assumption), detecting 0.10 at 80% power needs about 71 paired queries, so about 10 typo rows cannot show it. Option 2 not met (the only e-commerce figure is 98% rightly spelled). Option 3 not met (BM25 falls 49% on MS MARCO typo queries). The rule parser is not covered by any source read.
+
+Strongest objection, to the option the evidence favours (typo rows as a separate, pre-declared subgroup): the owner writes both the clean and the typo rows, so the typos are imagined, not realistic, and the only real-typo set has 60 queries. The defence is to pre-declare the subgroup and its size, and to state that it cannot show an effect at that size.
+
+Other figures: subagent read, not re-checked by the parent.
+
+Gaps: Zuccon, Palotti and Hanbury (2016) not obtained, so system-ordering evidence under query variation is missing; Bailey et al. (2016) search snippet only; Penha and Zhuang figures from summarising fetches, not raw text; arXiv 2604.16576 size inferred and second half unread; Hanneman's matched-record count and Cucerzan's log size not stated.
+
+Sources:
+- Sidiropoulos, G., Kanoulas, E., SIGIR 2022 short paper, arXiv 2205.02303. https://ar5iv.labs.arxiv.org/html/2205.02303 . Summarising fetch of full text, 13 Dec 2026.
+- Zhuang, S., Zuccon, G., SIGIR 2022, arXiv 2204.00716. https://ar5iv.labs.arxiv.org/html/2204.00716 . Summarising fetch, 13 Dec 2026.
+- Penha, G., Câmara, A., Hauff, C., ECIR 2022, arXiv 2111.13057. https://ar5iv.labs.arxiv.org/html/2111.13057 . Summarising fetch including Table 5, 13 Dec 2026.
+- arXiv 2604.16576 (2026). https://arxiv.org/html/2604.16576v1 . Summarising fetch of the first 100,000 characters, 13 Dec 2026.
+- Moffat, A., Scholer, F., Thomas, P., Bailey, P., CIKM 2015. University of Melbourne repository PDF. Raw text, 13 Dec 2026.
+- Cucerzan, S., Brill, E., EMNLP 2004. https://microsoft.com/en-us/research/uploads/prod/2004/07/Cucerzan.pdf . Raw text, 13 Dec 2026.
+- Hanneman, G., Monaikul, N., Nakatani, T., ACL 2024. https://aclanthology.org/2024.acl-long.750.pdf . Raw text, 13 Dec 2026.
+- Bailey et al. (UQV100, SIGIR 2016) and Zuccon et al. (CIKM 2016): search snippets only; full texts not obtained.
+
+Bearing on the plan: Feeds D38 (run F decisions).
+
+### Q31. Embedding amenity linking without labelled development data
+
+No source read gives a calibration-free rule for linking short phrases to a small closed vocabulary with embeddings. The two closest sources both set a threshold on labelled data.
+
+SANTA (arXiv 2106.09493, 2021; summarising fetch of full text; authors not verified) maps each surface form to its highest-similarity canonical value, with an "other" class below a threshold "selected based on performance on dev set". The threshold value is not reported. The data has 2,500 labelled samples over 50 attributes with 50 surface forms each, about 38% labelled "other". Its stated 20/80 dev/test split gives about 500 dev and 2,000 test items (worked calculation, not a source). Table 2 gives accuracy of 76.6% for cosine similarity, 78.4% for SANTA with n-grams, 74.6% for Jaccard and 65.7% for fastText, with no denominator. The headline gains of 2.3% and 19.3% are relative (worked: 1.8 over 76.6 and 12.7 over 65.7).
+
+TACLR (arXiv 2501.03835, 2025; summarising fetch of full text; authors not verified) predicts the top-1 value only if its cosine similarity beats a per-attribute learned null value. Its static thresholds (0.6, 0.65 and 0.7) were "selected via validation", and its hyperparameters were chosen "to maximize the F1 score on the validation set". On the Xianyu-PAVI test set (85,024 products; 458,954 attribute-value pairs, of which 272,285 are null), micro F1 is 86.2 with the learned null, against 75.5, 80.2 and 78.2 for the static thresholds. Training uses 809,528 products. It is a product-attribute extraction task at scale, not short-phrase closed-set linking, and its text conflicts with its Table 2 on training and validation sizes (unresolved).
+
+Qwen3-Embedding: the search surfaced no official threshold or margin recommendation. A practitioner post (lead only, not evidence) advises calibrating on the corpus noise floor. Two searches and two full-text reads were done. The zero-shot closed-set normalisation search and arXiv 2609.20821 were not checked, for budget reasons.
+
+Condition: not met. Neither source gives a calibration-free rule validated on short-phrase closed-set linking, and SANTA depends on a dev-tuned threshold. This is a search-coverage result, so the wider literature is not determinable. Strongest objection: the parser's coverage is capped by its roughly 40 canonical names. Paraphrases such as "pet friendly" for "pets allowed" fall to the unmapped log, so a comparison with vectors may measure vocabulary coverage, not retrieval. A reviewer will ask for a disjoint dev-set linker with a pre-declared threshold, or a statement that paraphrase recall is zero by design.
+
+Other figures: subagent read, not re-checked by the parent.
+
+Gaps: no 2023 to 2026 short-phrase closed-set linking source with a calibration-free rule; the zero-shot normalisation search and arXiv 2609.20821 not checked; the Qwen3 technical report not re-read; SANTA and TACLR authors not verified; both are summarising fetches, not checked against raw text.
+
+Sources:
+- SANTA, arXiv 2106.09493 (2021). https://ar5iv.arxiv.org/html/2106.09493 . Summarising fetch of full text, 13 Dec 2026.
+- TACLR, arXiv 2501.03835 (2025). https://arxiv.org/html/2501.03835v4 . Summarising fetch of full text, 13 Dec 2026.
+- Practitioner blog on embedding thresholds. https://labuladong.online/en/interview/rag/embedding/ . Lead only, search snippet; not used as evidence.
+
+Bearing on the plan: Feeds D39 (run F decisions).
+
 ## 3. Contrarian views
 
 Short source names refer to full entries in section 2, except the sources listed at the end of this section (Geirhos et al., Bangachev et al., and the LIMIT generator code).
@@ -847,6 +1159,54 @@ Short source names refer to full entries in section 2, except the sources listed
 
 *Settled by:* the Q22 Hugging Face API check (confirming no Qwen4 embedding model exists and `56.8B` total parameters), plus any future full-version experiment logging wrong/dropped/invented filters across three repeat runs of `qwen4-35b-a3b` beside the rule parser.
 
+### C22. "A question set with no typos or terse queries flatters every retriever."
+
+*Steelman.* Real enquiries, typed on a phone or into a portal's search box, contain misspellings and fragments
+such as "2br marina furnisd". OpenAI's evaluation guide lists typos and short requests as standard edge cases (Q25),
+and Zhuang and Zuccon (2021) found that typos significantly lower a dense retriever's effectiveness. If the owner
+writes clean, complete sentences, every configuration looks better than it would in use. The ordering could also
+change, because BM25 and the rule parser match exact tokens while a subword embedding model may partly absorb a typo.
+
+*Rating: Moderate.* The effect of typos is shown on a primary source, but for 2021 BERT-based models on MS MARCO, not
+for this model or domain. The guide is vendor advice. At four to six tagged questions, a typo subgroup can only be
+described, not tested.
+
+*If right:* the README's limits say the questions are mostly clean, and any ordering claim covers clean wording only.
+A typo subgroup or slice is reported separately.
+
+*Settled by:* a few tagged typo and terse questions beside the owner's set (D30), described separately; or, in the full
+version, a seeded typo-variant slice of the owner's questions with the same expected IDs (D31).
+
+### C23. "Capped recall is a non-standard metric that flatters every retriever."
+
+*Steelman.* The standard tools report uncapped recall: trec_eval, pytrec_eval, ranx, ir_measures, Elasticsearch and the TREC 2025 product track (Q27). At k = 5 a system that returns 5 relevant of 40 scores 1.0, the same as one that finds all 5 of 5. Capped recall therefore hides coverage, and its denominator changes from question to question, so the number looks better than the standard one.
+
+*Rating: Strong for the claim that uncapped is the standard; Moderate for "flatters".* The source code read in Q27 settles the standard. Whether capping flatters depends on how many questions have more matches than k, which the owner's set decides.
+
+*If right:* the primary becomes uncapped recall, with capped recall reported beside it as a ceiling.
+
+*Settled by:* the source code read in Q27.
+
+### C24. "A verifier built on the rule parser makes the parser the ceiling of every answer."
+
+*Steelman.* A predicate check makes the parser the limit on every answer. A missed requirement gives a false match, and a wrong predicate gives a false no-match. A question with no parsed predicate can never be declined. The parser is shared across the arms, so the comparison can measure the parser as well as the retriever (Q28).
+
+*Rating: Moderate.* These failure modes are reasoning, not sourced. Q28 found no source that settles them.
+
+*If right:* the answer figures measure the retriever plus the parser, and the README must say so. Recall@k is unaffected, because it is computed on the retrieved top k.
+
+*Settled by:* the committed run's counts of no-match questions with no parsed predicate, and of unchecked phrases.
+
+### C25. "A next-morning blind re-label measures memory, not consistency."
+
+*Steelman.* A re-label the next morning may be done from memory. The Abercrombie et al. review warns against labelling "from memory" (Q29a). It also cites work, which this review did not read, showing that agreement falls as the gap grows (Li et al. 2010; Kiritchenko and Mohammad 2017). A short gap may therefore give an inflated figure.
+
+*Rating: Moderate.* The review states the memory concern without measuring it. The cited trend fits a memory effect but does not show one.
+
+*If right:* agreement is an upper bound on consistency, and the README reports it as one.
+
+*Settled by:* recording each question's actual gap and reporting agreement beside it.
+
 Source used only in this section:
 - Geirhos, R., et al., "Shortcut Learning in Deep Neural Networks". Nature Machine Intelligence (perspective article, per the arXiv page; year not stated there); arXiv:2004.07780, submitted 16 Apr 2020, v5 21 Nov 2023. https://arxiv.org/abs/2004.07780 . Read 10 Dec 2026 (abstract, summarised). The page does not say that benchmarks can be solved by exploiting generation rules, so C4 relies on the general definition only.
 - Bangachev, K., Bresler, G., Kogan, J., Polyanskiy, Y., "Is Dimensionality a Barrier for Retrieval Models?", arXiv:2605.23556, submitted 22 May 2026; no venue shown. https://arxiv.org/abs/2605.23556 . Read 10 Dec 2026 (summarising fetch of abstract). The abstract gives O(k log(n/k)) for the dimension and Θ(k^-1/2) for the maximal margin; it does not name LIMIT.
@@ -913,6 +1273,16 @@ Sources used only in C13 to C20:
 | `Qwen/Qwen4-35B-A3B` (local 1-bit/4-bit GGUF) | Latest Dec 2026 Apache-2.0 MoE LLM (~3.8B active) for parsing/answers | Not an embedding model; `35.18 GB` (Q4_K_M) / `21.27 GB` (IQ1_S) overflows or saturates 8 GB VRAM + 23.4 GB RAM; unsupported by TEI | Q22 (`tree/main`, HF blog); C21; D28 | no |
 | Qwen4 (`qwen4-35b-a3b` / `qwen4-max` via Qwen Cloud API) | Managed frontier Qwen4 reasoning/tool calling for LLM parser or answerer | Needs paid API key and cost tracking; not local or deterministic; backlog item for 22 Dec | Q22 (`README.md`); C21; D28 | no (backlog) |
 | `Qwen/Qwen3-VL-Embedding-2B` (Jan 2026) | 2026 Qwen multimodal embedding checkpoint (`2.13B` BF16 params) | `~4.26 GB` BF16 exceeds `1.2 GB` weight limit and targets image-text multimodal tasks | Q22 (HF API); D27 | no |
+| Typo and terse phrasings beside the owner's set (run E) | A described subgroup for realistic wording | Owner time; four to six questions each, so description only; counted in the primary set only if the owner chooses | Q25 (OpenAI guide; Zhuang and Zuccon 2021); C22; D30 | yes, the owner's choice |
+| Generated typo slice of the owner's questions (run E) | A controlled typo test that reuses the owner's labels | An edit script, an extension of the stress-slice exception, and checks that edits keep meaning | Q25; C22; D31 | no (backlog) |
+| Agent tasks with argument checks, kept traces and negative controls (run E) | Explainable agent failures; a check that stale listings get no viewing request | Expected arguments written per task; trace storage | Q26 (OpenAI agent-evals guide and blog post); D32 | no (backlog) |
+| Uncapped primary recall (run F) | Matches the standard tools (ranx, ir_measures, Elasticsearch, TREC 2025 Product, MTEB's recall) | At k = 5 a perfect answer scores 0.625 when 8 listings match; depends on depth | Q27 (raw source, checked by the parent) | yes |
+| Capped primary recall (run F) | A perfect top k scores 1.0 whatever the number of matches; MTEB defines it as `recall_cap` | Hides coverage beyond k; a non-standard metric against the sources read | Q27 (MTEB source; no caller found in the files read) | yes (owner's choice) |
+| Parameter-free predicate verification for no-match (run F) | A no-match decision with no fitted threshold | The parser becomes the ceiling; a question with no parsed predicate can never be declined | Q28; C24 | partly |
+| Score threshold calibrated on a development set (run F) | Abstention on low-scoring retrieval | Needs a labelled in-domain set; the owner's questions would be both calibration and test; a score cannot see a price cap or furnishing | Q28 (arXiv 2402.12997) | no |
+| Pooled candidates as a labelling aid (run F) | Owner labels a candidate list instead of every listing; standard in TREC-style collections | Pool bias against unpooled systems is unquantified; a search summary (UNVERIFIED) says manual runs contributed most unique relevant documents at TREC-8 | Q29b (Zobel 1998; Buckley et al. 2007) | no |
+| A next-morning blind re-label (run F) | A consistency check on the owner's labels, cheap to run | Memory may inflate agreement; no source gives an interval rule; the actual gap must be recorded per label | Q29a (Abercrombie et al. 2023, parent-checked); C25 | yes, if the gap is recorded |
+| Embedding linking with a dev phrase list (run F) | Links paraphrased amenity phrases such as "pet friendly" to a canonical name | Needs a dev phrase list and a threshold set on it alone; no calibration-free rule found; SANTA's threshold was dev-tuned | Q31 (SANTA, arXiv 2106.09493; TACLR, arXiv 2501.03835); C18 | no |
 
 Source details are in section 2 (Q1 to Q12) and section 3. The 9-point figure is a worked calculation from an assumed SD of 0.3, not a measured value. A hold-out split is a design option; the choice belongs to the owner, and this run gives no rule.
 
@@ -1136,6 +1506,8 @@ D11 holds).**
   answerable n 36: 16.0 and 14.4; 40: 15.1 and 13.6; 44: 14.4 and 13.0; 48: 13.7 and 12.4; 52: 13.2 and 11.9;
   56: 12.7 and 11.4; 60: 12.2 and 11.0; 64: 11.8 and 10.7. For an n between rows, the README quotes the row below it.
 - Strongest contrary: the SD is unmeasured; at SD 0.5 the gain would reach about 3 points.
+- Note (14 December 2026): D44 changes how the figure is computed and quoted. The table above stays as the
+  reference values.
 
 **D19. The recall definition is the owner's choice, named before the run, with ceilings reported. Owner.**
 - Why: trec_eval's recall is uncapped and its help text says recall "does not average well"; BEIR's main score is
@@ -1369,3 +1741,221 @@ open decisions (plan section 9) were added. No entry above is changed.
 - D0 lists the parser predicates added on 10 December. A reason was written for building names
   only: direct look-up questions name a building. None was written for the property-type predicate
   or for the bedroom range, minimum and maximum forms.
+
+### Run E decisions (D29 to D32, 13 December 2026)
+
+Written by Claude after reviewing Q23 to Q26 and C22. Run E's sources were five X posts the owner
+supplied on 13 December 2026; each post was treated as a lead to its primary sources, not as evidence.
+
+**D29. The three model posts change nothing. Holds.**
+- Why: Swift-Qwen4-35B-A3B has the base model's sizes and no embedding or reranking use (Q23). Raising the number of
+  active experts applies only to MoE models, and the embedding model is dense (Q23). Unsloth supports fine-tuning this
+  embedding model, but the project has no clean training pairs (Q24). D28 stands.
+- Note for the record: both the Swift card and the SGLang issue report single runs with no paired test (Q23). That is the practice the `eval-results` skill's pre-run declarations and D15's paired
+  test exist to prevent; no plan change follows.
+- Strongest contrary: Unsloth's embedding notebook gives a working recipe for this 0.6B model, and a fine-tuned row
+  would test domain adaptation. It would need training pairs disjoint from every scored question, alias list and
+  stress template, which the project does not have.
+
+**D30. Typo and terse phrasings in the owner's questions. Owner.**
+- Why: OpenAI's guide lists typos and short requests as common edge cases (Q25). Zhuang and Zuccon (2021) found that
+  typos significantly lower a dense retriever's effectiveness (Q25). Section 3 and D12 ask for numeric, negated and
+  transliterated phrasings but not these. BM25 and the rule parser match exact tokens, so a typo can affect each
+  configuration differently (Q25, worked reasoning from the code).
+- Proposal (plan section 9), recommended option first:
+  1. Extra rows: about four to six questions with a typo and four to six terse ones, written on top of the 60 to 80,
+     tagged in `notes` (for example `phrasing: typo`), excluded from the two declared paired comparisons and
+     reported only as a described subgroup. The primary set, and the power that D17 and D18 rest on, are unchanged.
+  2. In the primary set: the same questions counted within section 3's type counts. Up to 12 of 60 questions then
+     move both declared comparisons, and the README describes the headline as mixed wording.
+  3. Clean questions only, with the README's limits saying so.
+  Whichever is chosen is written into the pre-run declarations. Each question keeps an expected set that follows
+  the intended meaning; a terse question can have a wider expected set, which the recall definition (D19) handles.
+- Strongest contrary: C22's own caveat. The evidence comes from 2021 BERT-based models on MS MARCO, and a handful of
+  questions cannot show an effect. The cost is owner time, and the decision is due on Monday 14 December, before the
+  questions are written. No code changes.
+
+**D31. A generated typo slice of the owner's questions. Backlog.**
+- Why: a controlled robustness test that keeps the owner's set clean and reuses its labels, in the same way the
+  stress slice tests wording (Q25, C22, D9).
+- Plan change: section 7 adds seeded character-level edits of the frozen questions, keeping their expected IDs,
+  kept in its own folder, labelled as generated and reported separately. It needs the owner to extend AGENTS.md's
+  stress-slice exception to it.
+- Strongest contrary: an edit can change a question's meaning (for example a dropped letter that makes another
+  word), so the owner checks the edit rules, and the slice is never pooled with the owner's questions.
+
+**D32. Agent tasks check arguments, keep traces and include negative controls. Backlog.**
+- Why: OpenAI's agent-evaluation guide and blog post say to check the tool chosen, the arguments passed and approval
+  before each action, from a kept trace, with cases that must not trigger the behaviour (Q26). Section 7 names
+  expected tool calls and "zero unapproved writes" but not argument checks, traces or negative controls.
+- Plan change: section 7's agent tasks state and check expected arguments, keep each task's trace with its results,
+  and include negative controls that must end with no write, such as a request to view a sold or let listing.
+- Strongest contrary: vendor guidance, not evidence; and 30 tasks are too few to compare agents statistically. The
+  checks still make each failure explainable, which is the stated purpose.
+
+### Run F decisions (D33 to D43, 14 December 2026)
+
+Written by Claude after reviewing Q27 to Q31 and C23 to C25, under the owner's instruction of 13 December 2026 to
+research each open decision and decide it in the project's interest, with the project's role as the flagship of the
+owner's portfolio at the centre. Where a pre-registered rule did not settle a question, the entry says so.
+
+**D33. The owner hand-writes the recall@k scorer, not the no-match decision. Change (supersedes D7's last rule).**
+- Scope: D7's clarification stands. Stale-listing questions keep `NO_MATCH`, count in the no-match metrics only,
+  and recall@k is computed over answerable questions.
+- Why: AGENTS.md lets the owner hand-write the recall@k scorer or the no-match decision. With the scorer, the owner
+  writes the questions, the labels and the instrument that scores them, so the human owns the whole test and the
+  AI-built code is the system under test. That is the clearest line a reviewer can check. The scorer is small and
+  fully defined (plan section 4), so it fits Monday. The no-match decision needed designing now for the answer step
+  and the demo, and Q28 found a rule with no threshold to fit (D35), so hand-writing it would show typing, not
+  judgement.
+- Spec: file `eval/recall.py`, function `recall_at_k(retrieved: Sequence[str], expected: Collection[str], k: int,
+  *, capped: bool) -> float`, with plan section 4's two definitions. It is defined for answerable questions only;
+  the runner never calls it for `NO_MATCH`. The owner writes it without AI help. No agent writes, edits or stubs it,
+  and agents review it only when asked. The README names the file, the function and the commit.
+- Strongest contrary: the no-match decision defines the product's behaviour more than a short formula does. But a
+  scorer error would silently corrupt every figure, and the owner's own tests of it are the stronger signal.
+
+**D34. Recall@k: uncapped is primary and capped secondary, with ceilings beside every figure. Decided outside the
+pre-registered rule.**
+- Rule result: Q27's CHANGE clause needed (a) and (b). (a) is met: ranx, ir_measures, Elasticsearch 8.17 and
+  MTEB's main recall are uncapped (source read by Claude). (b) is not met: no source read argues that capped recall
+  misleads. The HOLDS clause is not met either, because the tools do not split and TREC 2025 Product uses an
+  uncapped denominator. The rule did not cover this case, so this is a judgement.
+- Why uncapped: a reviewer can recompute it from the run file with any standard tool, which is the project's
+  purpose. Capped recall's advantage, a perfect top 5 scoring 1.0, stays visible through the mean ceiling and the
+  |E| > k count printed beside each figure (D19). Capped is reported as secondary and never decides anything. Named
+  before any question exists.
+- Strongest contrary: C14 and C23. At k = 1 or 3, uncapped scores look low for broad questions, and with identical
+  hits the two conventions can disagree on the sign of a paired difference. The ceilings and the secondary row show
+  this; the primary is fixed before the run.
+
+**D35. "No match" is decided by predicate verification, with no threshold. Adopt (supersedes D7's threshold rule).**
+- Rule result: Q28's ADOPT condition. (a) is met: threshold calibration needs labelled in-domain data (arXiv
+  2402.12997; C-RAG assumes exchangeability), which here could only be the scored questions. (b) is met for one
+  vendor only (Elasticsearch filter clauses decide matching, and `min_score` is opt-in), so the support is thin.
+  CHANGE is not met: no label-free threshold was found.
+- Rule: a retrieved listing is verified when it is available and meets every parsed predicate. The answer is "no
+  match" when none of the top 5 is verified. With no parsed predicate, every available listing counts as verified,
+  and the answer says it could not read a requirement. Built by Claude in `src/answer/no_match.py` under the
+  owner's delegation.
+- Strongest contrary: C24. The parser becomes the ceiling: a missed requirement gives a false match, a wrong
+  predicate a false no-match, and a question with no parsed predicate can never be declined. The runner reports the
+  no-match questions with no parsed predicate and the unchecked phrases. The README says the answer figures measure
+  retriever plus parser. Recall@k is unaffected.
+
+**D36. In parsed filters, availability ranks instead of filtering. Change (plan section 1).**
+- Why: the demo of 14 December showed that when a question asks "is it still available?", filtering sold and let
+  listings out left the answer unable to say which listing was let. Now every listing that meets the other
+  predicates is returned, available ones first and then sold and let ones, each group ordered by similarity. The
+  available matches keep their places ahead of every stale one, so a stale listing can only fill a slot that would
+  otherwise hold a lower-ranked or no listing. The answer step still never cites a sold or let listing.
+- Recorded before any question exists. Strongest contrary: without "available" in the question, stale matches used
+  to compete by similarity and now always rank last, so the parsed arm's ranking changes for those questions. Stale
+  listings are never expected answers (plan section 3), so this can only move parsed recall up. It applies the
+  answer step's own rule at retrieval, and the plan's text changes with it.
+
+**D37. Labels: route notes, written criteria, no model-drafted labels, and a blind re-label at least a day later.
+Holds; KEEP wins a tie.**
+- Rule result, gap (Q29a): SHORTEN fires on its second limb, because no source gives an interval rule (Abercrombie
+  et al. 2023, checked by Claude). KEEP arguably fires too: Li et al. (2010) and Kiritchenko and Mohammad (2017),
+  cited through that review and not read, found self-consistency falling as the interval grew, and the review warns
+  against labelling from memory. When both fire, the conservative clause wins, so the gap stays at least 24 hours.
+- Protocol: once the set is written, the owner draws 15 to 20 question IDs with a recorded seed and re-labels them
+  blind at least 24 hours after labelling them, before the freeze. The actual gap is recorded per question, and
+  agreement is reported as an upper bound (C25). If Tuesday cannot fit the gap, the freeze waits; the gap does not
+  shrink.
+- Pooling (Q29b): not adopted. The condition is not met, because no source shows that pooling does not favour a
+  pooled system. At 320 listings the owner can read every listing. The pool-bias evidence is recorded in Q29b.
+- Model-drafted labels (Q29c): KEEP. The evidence is cross-domain (Buçinca et al. 2021); no relevance-specific
+  evidence was found. Clarified: the owner neither reads a model-suggested candidate list nor uses a model's label.
+  The labelling sheet (`src/label_sheet.py`) holds stored fields only.
+- Strongest contrary: C25. A day-later re-label can still measure memory. Recording the gap and calling the
+  agreement an upper bound is the answer.
+
+**D38. Typo and terse phrasings are extra rows, reported as a described subgroup (D30 option 1). Holds.**
+- Rule result: Q30 option 1 holds on both limbs. The effect depends on the system: on MS MARCO typos BM25 fell by 49%
+  and dense retrievers by 51 to 58%, and Qwen3-8B by 6 to 12% (arXiv 2604.16576, read by a subagent). A handful of
+  rows cannot show an effect: on a worked calculation with an assumed standard deviation of 0.3, detecting a 0.10
+  difference at 80% power needs about 71 paired questions. Option 2 is not met (the only e-commerce figure found is
+  98% correctly spelled queries, Hanneman et al., ACL 2024, not re-checked). Option 3 is not met.
+- Rule: about four to six typo and four to six terse questions on top of the 60 to 80, tagged `phrasing: typo` or
+  `phrasing: terse` in `notes`. They are excluded from the declared paired comparisons and reported as a described
+  subgroup with no test.
+
+**D39. Embedding amenity linking stays in the backlog. D23 holds.**
+- Rule result: Q31 is not met. SANTA (arXiv 2106.09493) and TACLR (arXiv 2501.03835) both set thresholds on
+  development data. No calibration-free rule validated on short-phrase closed-set linking was found.
+- Related fix (14 December): a phrase joined by "and" or "or" after a trigger word ("with a maid's room and a home
+  cinema") was dropped without being logged. It is now logged and named in the answer, as D23 requires.
+
+**D40. The cited-set rule stays the owner's choice; Claude recommends `verified`. Owner.**
+- Evidence: the demo (`docs/demo/DEMO.md`). Under `top_k_available`, the bm25 and vector configurations cite
+  available listings that fail a stated requirement (enquiry 3: L-0127 and L-0172 under bm25). The answer must then
+  hedge: "the closest available listings; n of m meet every requirement I could read". Under `verified`, every
+  cited listing meets every parsed requirement. Under `parsed`, the two rules cite the same listings.
+- Why the owner decides: D26 made it the owner's choice, and on 13 December the owner asked for a demo, not a
+  decision. The runner takes the rule as a required declaration.
+- Strongest contrary: `verified` ties citation to the parser (C24): a parser miss removes a correct listing from
+  every configuration's citations. D26's figures (3) and (4) report that.
+
+**D41. TEI gate check 5 failed, and the owner decides how the vector rows proceed. Owner.**
+- Finding (13 December, `eval/gate/tei_gate.json`): checks 1 to 4 passed. There was no MKL error. The card matrix
+  reproduced within 0.0005 of 0.7646, 0.1414, 0.1355 and 0.6000. Repeated calls were identical. Every vector was
+  finite with unit norm. The served model and revision matched the pins. Check 5 failed: the title query's top-1
+  was wrong for 5 of 10 listings at 1,024 dimensions and 4 of 10 at 256. Each miss returned the right building and
+  property type, with a neighbouring bedroom count or the other of sale and rent. A rerun with
+  `MKL_ENABLE_INSTRUCTIONS=AVX2`, D21's first fallback, gave identical results (`eval/gate/tei_gate_avx2.json`), so
+  the misses are the model's ranking, not the CPU kernels.
+- Consequence: under D21 the vector rows are recorded as not run. `parsed` ranks by the same vectors, so it would
+  not run either, leaving `bm25` alone and neither declared comparison possible.
+- Options for the owner, recommended first:
+  1. Re-declare check 5 as a recorded finding before any question exists, and score all four configurations. D21
+     designed check 5 to catch gross failure, not small drift. The misses are fine-grained, checks 2 to 4 show the
+     serving reproduces the reference, and AVX2 changed nothing. The README discloses the finding with this entry's
+     date. It is also direct evidence for the plan's thesis that exact predicates beat geometry on exact attributes
+     (Q11).
+  2. Keep D21 as written: score `bm25` only, and record the vector rows and `parsed` as not run.
+  The owner records the choice in `eval/gate/check5-decision.json` (`decision`: `finding` or `not_run`;
+  `decided_by`; `date`). The runner refuses to score until that file exists.
+- The demo, the vector cache and the loaded vectors were made under the failed gate. The demo says so.
+- Strongest contrary to option 1: changing a gate after it fails is what pre-registration exists to stop. The
+  defence is timing and disclosure: no question exists, no figure has been computed, and the change is dated and
+  published, so a reviewer can still discount the vector rows.
+
+**D42. TEI runs with `MAX_BATCH_TOKENS=2048`, and one input per batch rests on sequential requests. Change.**
+- Why: the Q16 run F addendum. At the default of 16,384, warm-up was killed for memory in the 8 GB Docker VM; 2,048
+  fits, and the longest listing text is 383 characters. TEI v1.10.1's CPU backend forces a batch size of 4, so the
+  client sends one text per request and waits for each response (`src/embeddings.py`). The loader, the demo and the
+  runner never send concurrent requests. Check 3 (identical repeats) passed under these settings.
+
+**D43. Appendix F's graph density uses query nodes. Change (plan section 4, LIMIT-small check).**
+- Why: the paper's density paragraph is cut off in its HTML, so the node set cannot be read. The query-node reading
+  reproduces Table 2's LIMIT row exactly on the LIMIT-small qrels: density 0.085481 (42,698 of 499,500 query pairs
+  share a relevant document) and average strength 28.4653, checked by Claude on 14 December. The document-node
+  reading gives 0.966184. Implemented in `eval/metrics.py::appendix_f`.
+- Strongest contrary: reproducing one row does not prove the definition. The NQ and Core17 rows were not checked,
+  because their data is not downloaded.
+
+Effect on the schedule: on Monday 14 December the owner writes `eval/recall.py`, writes and labels the questions,
+and decides D40 and D41. On Tuesday 15 December the owner does the blind re-label at least 24 hours after labelling
+(D37). Then the set is checked with `python -m eval.questions` and frozen, the question vectors are embedded
+(`python -m eval.run --embed`, TEI only), and the scored run follows with the database only. If the re-label gap
+pushes the freeze past Tuesday, the plan's existing slip rule applies.
+
+### Build decision (D44, 14 December 2026)
+
+**D44. The runner computes the detectable difference at the exact answerable count, and the README quotes that
+figure. Change (supersedes D18's "the runner does not compute it" and its row-below rule).**
+- Why: D18 took the figure from a table because the standard library has no non-central t, and quoted the row
+  below an in-between count as a stand-in for computing it. `eval/run.py::detectable_difference_points` now
+  computes it with a standard-library non-central t on n - 1 degrees of freedom: two-sided, 80% power, assumed SD
+  0.3, and the critical value from `eval.stats.t_ppf`. It reproduces D18's values at n = 44 and n = 60 (14.3665 and
+  12.9625; 12.2018 and 11.0311 points). Claude checked these against scipy 1.7.3's `nct` outside the project on
+  14 December, and they agree to four decimal places. A figure computed from the committed run at its own n is
+  reproducible from the repository, and a table lookup is not needed. The choice depends only on n, not on any
+  result, and it is made before any question exists.
+- Strongest contrary: quoting the row below is more conservative, because it states a larger detectable
+  difference. The gap is small, at most 0.9 points between adjacent rows of D18's table, and the exact figure is the one
+  the method gives. The assumed SD is still not measured, and the README says so.
+- Effect: `results.json` and `summary.md` carry the exact-n figure at both Holm steps, labelled "computed from an
+  assumed SD of 0.3, not measured". The README quotes it from the committed run.

@@ -263,8 +263,12 @@ def fragility_count(
     diffs: Sequence[float],
     other_raw_p_values: Sequence[float] = (),
     alpha: float = 0.05,
-) -> int:
-    """Minimum items zeroed (most favouring the winner first) so Holm-adjusted p >= alpha (D20)."""
+) -> int | None:
+    """Minimum items zeroed (most favouring the winner first) so Holm-adjusted p >= alpha (D20).
+
+    None means that zeroing every favouring question never brings the Holm-adjusted p to alpha
+    or above; the plan's definition (research D20) has no count for that case.
+    """
     base = _paired_from_diffs(diffs, alpha=alpha)
     if holm_adjust([base.p_value, *other_raw_p_values])[0] >= alpha:
         return 0
@@ -279,4 +283,9 @@ def fragility_count(
         cur_p = _paired_from_diffs(work, alpha=alpha).p_value
         if holm_adjust([cur_p, *other_raw_p_values])[0] >= alpha:
             return count
-    return len(favouring)
+    # Unreachable in exact arithmetic, so None is the stated definition, not a live path.
+    # With S the sum and Q the sum of squares, t**2 = S**2 (n - 1) / (n Q - S**2), so |t| > 1
+    # is S**2 > Q. Neighbouring significant states cannot change sign: removing a favouring
+    # value d from S > sqrt(Q) leaves S > 0, since Q >= d**2. With one favouring value left,
+    # S > 0 and the rest are <= 0, so S**2 <= Q and that state is never significant.
+    return None

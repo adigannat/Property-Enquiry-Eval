@@ -1,4 +1,5 @@
 # The pgvector image was pulled with the owner's approval on 10 December 2026 (research D2).
+# The TEI image and the embedding model were approved on 11 December 2026 (research D21, D28).
 name: property-enquiry-eval
 services:
   db:
@@ -16,5 +17,29 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+  tei:
+    # CPU image pinned by digest; one input per batch so padding never depends on batching (D21).
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1@sha256:65757d88b73e0a897d63716e4069116e90789b3dd7524dab420133f175e3718f
+    command:
+      - --model-id
+      - Qwen/Qwen3-Embedding-0.6B
+      - --revision
+      - 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+    environment:
+      MAX_BATCH_REQUESTS: "1"
+      # The default (16,384) made warm-up exceed the 8 GB Docker VM on 13 December 2026 (exit 137,
+      # OOMKilled). The longest listing text is 383 characters, far below 2,048 tokens.
+      MAX_BATCH_TOKENS: "2048"
+    ports:
+      - "127.0.0.1:${TEI_PORT:-58080}:80"
+    volumes:
+      # A Hugging Face hub cache folder on the host, so the model is downloaded once.
+      - ${TEI_CACHE_DIR:?set TEI_CACHE_DIR in .env}:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:80/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 900s
 volumes:
   pgdata:

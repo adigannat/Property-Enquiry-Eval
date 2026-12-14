@@ -19,3 +19,5 @@ docs/private/
 .agents/skills/luna-subagent/
 .claude/skills/luna-subagent/
 .claude/settings.local.json
+.cache/
+logs/

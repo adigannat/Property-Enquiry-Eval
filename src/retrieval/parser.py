@@ -153,10 +153,13 @@ _NEGATION_RE = re.compile(r"(?<!\w)(?:no|without)\s+(?:(?:a|an|any)\s+)?$")
 _OR_GAP_RE = re.compile(r"\s+or\s+")
 
 # Phrases after a trigger word, up to the next delimiter. They are logged when unmapped.
+_PHRASE_END = r"(?=[,.;?!]|\s+(?:and|or|in|on|at|near|under)\s+|$)"
 _TRIGGER_RE = re.compile(
     r"(?<!\w)(?:with|has|have|having|including|plus|no|without)(?!\w)\s*"
-    r"(?P<phrase>[^,.;?!]+?)(?=[,.;?!]|\s+and\s+|\s+or\s+|\s+in\s+|\s+under\s+|$)"
+    r"(?P<phrase>[^,.;?!]+?)" + _PHRASE_END
 )
+# A phrase joined to the one before by "and" or "or" ("with a gym and a home cinema").
+_JOINED_RE = re.compile(r"\s+(?:and|or)\s+(?P<phrase>[^,.;?!]+?)" + _PHRASE_END)
 
 
 def _blank_spans(text: str, spans: Iterable[tuple[int, int]]) -> str:
@@ -316,9 +319,14 @@ def _unmapped(norm: str, buildings: Sequence[str]) -> tuple[str, ...]:
         # "no more than" is a price keyword, not a negation.
         if norm.startswith("no more than", match.start()):
             continue
-        phrase = match.group("phrase").strip()
-        if phrase and not _is_known(phrase, buildings):
-            found.add(phrase)
+        phrases = [match.group("phrase")]
+        joined = _JOINED_RE.match(norm, match.end())
+        while joined:
+            phrases.append(joined.group("phrase"))
+            joined = _JOINED_RE.match(norm, joined.end())
+        for phrase in (p.strip() for p in phrases):
+            if phrase and not _is_known(phrase, buildings):
+                found.add(phrase)
     for phrase in sorted(found):
         LOGGER.info("unmapped phrase, not used for retrieval: %r", phrase)
     return tuple(sorted(found))
